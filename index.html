@@ -6,10 +6,11 @@
   <title>Synapse &amp; Ink — Interactive Neuroscience Notebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #faf6f0;
+      --paper-dot: #d8cbba;
       --paper-dark: #f0e8dc;
       --card: #fffdf9;
       --ink: #2b2420;
@@ -20,6 +21,25 @@
       --border: #dfd3c3;
       --correct: #4f7758;
       --wrong: #b84b4b;
+      --shadow: rgba(43, 36, 32, 0.06);
+      --tape: rgba(212, 163, 89, 0.42);
+    }
+
+    body.dark {
+      --paper: #141210;
+      --paper-dot: #2b2622;
+      --paper-dark: #1f1b18;
+      --card: #1a1715;
+      --ink: #f3ede5;
+      --muted: #b5a99d;
+      --sage: #84a990;
+      --terracotta: #de8a73;
+      --gold: #e0b46d;
+      --border: #332d28;
+      --correct: #6fa17a;
+      --wrong: #d96b6b;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --tape: rgba(224, 180, 109, 0.25);
     }
 
     * {
@@ -36,19 +56,112 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
       background-color: var(--paper);
-      background-image: radial-gradient(#d8cbba 1px, transparent 1px);
+      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
       background-size: 22px 22px;
       line-height: 1.6;
       min-height: 100vh;
-      padding: 2rem 1rem 5rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .container {
-      max-width: 780px;
+    /* Sticky Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+    }
+
+    .nav-inner {
+      max-width: 1040px;
       margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
 
-    /* Washi tape accent */
+    .brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand em {
+      color: var(--sage);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    .mode-btn {
+      background: var(--paper-dark);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Scrolling Marquee (Urbanex-inspired) */
+    .marquee-wrap {
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--sage);
+      color: #fff;
+      padding: 0.45rem 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee-track span {
+      margin: 0 1.4rem;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Layout Container (Adapts Desktop vs Phone) */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 5rem;
+    }
+
     .tape {
       position: relative;
     }
@@ -58,58 +171,89 @@
       position: absolute;
       top: -12px;
       left: 50%;
-      transform: translateX(-50%) rotate(-1.8deg);
-      width: 110px;
-      height: 24px;
-      background: rgba(212, 163, 89, 0.42);
-      border-left: 2px dotted rgba(255, 255, 255, 0.6);
-      border-right: 2px dotted rgba(255, 255, 255, 0.6);
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+      transform: translateX(-50%) rotate(-1.6deg);
+      width: 112px;
+      height: 22px;
+      background: var(--tape);
+      border-left: 2px dotted rgba(255, 255, 255, 0.5);
+      border-right: 2px dotted rgba(255, 255, 255, 0.5);
       pointer-events: none;
-    }
-
-    /* Header */
-    header {
-      text-align: center;
-      padding: 2.5rem 1.5rem;
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      box-shadow: 0 12px 30px rgba(43, 36, 32, 0.06);
-      margin-bottom: 2.5rem;
     }
 
     .handwritten {
       font-family: "Caveat", cursive;
       font-size: 1.35rem;
       color: var(--terracotta);
-      letter-spacing: 0.02em;
     }
 
-    h1 {
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+
+    /* Hero Split Layout (Desktop 2-col, Phone 1-col) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+      padding: 2.6rem;
+    }
+
+    .hero h1 {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 2.9rem;
-      line-height: 1.15;
-      margin: 0.3rem 0 0.75rem;
-      color: var(--ink);
+      font-size: 3.3rem;
+      line-height: 1.08;
+      margin: 0.35rem 0 0.9rem;
     }
 
-    h1 em {
+    .hero h1 em {
       color: var(--sage);
       font-style: italic;
     }
 
     .subtitle {
       color: var(--muted);
-      max-width: 560px;
-      margin: 0 auto 1.6rem;
-      font-size: 1rem;
+      font-size: 1.02rem;
+      margin-bottom: 1.6rem;
+      max-width: 520px;
+    }
+
+    .brain-frame {
+      background: var(--paper);
+      border: 1.5px dashed var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      text-align: center;
+      transform: rotate(1.5deg);
+      transition: transform 0.25s ease;
+    }
+
+    .brain-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .brain-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto 0.5rem;
+    }
+
+    .caption-hand {
+      font-family: "Caveat", cursive;
+      font-size: 1.15rem;
+      color: var(--muted);
     }
 
     .cta-row {
       display: flex;
-      gap: 0.75rem;
-      justify-content: center;
+      gap: 0.7rem;
       flex-wrap: wrap;
     }
 
@@ -118,19 +262,19 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.72rem 1.35rem;
+      padding: 0.72rem 1.3rem;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       border: 1.5px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(43, 36, 32, 0.1);
+      box-shadow: 0 6px 14px var(--shadow);
     }
 
     .btn-primary {
@@ -149,47 +293,97 @@
       border-color: var(--border);
     }
 
-    /* Section Card */
-    .notebook-card {
-      background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 2rem;
-      margin-bottom: 2.2rem;
-      box-shadow: 0 10px 26px rgba(43, 36, 32, 0.05);
-    }
-
     .section-title {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.75rem;
-      margin-bottom: 0.35rem;
+      font-size: 1.85rem;
+      margin-bottom: 0.3rem;
     }
 
     .section-desc {
       color: var(--muted);
       font-size: 0.95rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Urbanex-inspired Interactive Chapter Deck */
+    .chapter-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .pill-btn {
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #fff;
+    }
+
+    .chapter-stage {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .chapter-num {
+      font-family: "Playfair Display", serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--sage);
+      line-height: 1;
+      min-width: 72px;
+    }
+
+    .chapter-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* Desktop 2-col for Games & Info */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.8rem;
+      align-items: start;
     }
 
     /* Mission / Vision Tabs */
     .tabs {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.4rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .tab-btn {
       background: var(--paper-dark);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.5rem 1.1rem;
+      padding: 0.45rem 1rem;
       border-radius: 10px 10px 0 0;
-      font-family: "Inter", sans-serif;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .tab-btn.active {
@@ -202,30 +396,12 @@
       background: var(--paper);
       border: 1px dashed var(--border);
       border-radius: 12px;
-      padding: 1.25rem 1.4rem;
+      padding: 1.2rem;
       display: none;
     }
 
     .tab-panel.active {
       display: block;
-    }
-
-    .tab-panel p {
-      font-size: 1rem;
-      color: var(--ink);
-    }
-
-    /* Daily Brain Fact Drawer */
-    .fact-box {
-      background: #f5efe6;
-      border-left: 4px solid var(--gold);
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      margin: 1rem 0;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      font-size: 0.97rem;
     }
 
     /* Quiz */
@@ -234,7 +410,7 @@
       justify-content: space-between;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .progress-bar {
@@ -243,7 +419,7 @@
       background: var(--paper-dark);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.2rem;
     }
 
     .progress-fill {
@@ -255,8 +431,8 @@
 
     .question-text {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.25rem;
-      margin-bottom: 1.1rem;
+      font-size: 1.22rem;
+      margin-bottom: 1rem;
       line-height: 1.4;
     }
 
@@ -268,43 +444,41 @@
     .option-btn {
       width: 100%;
       text-align: left;
-      padding: 0.9rem 1.1rem;
+      padding: 0.88rem 1.05rem;
       background: var(--paper);
       color: var(--ink);
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--sage);
-      background: #f3ede3;
     }
 
     .option-btn.correct {
-      background: rgba(79, 119, 88, 0.14);
+      background: rgba(79, 119, 88, 0.16);
       border-color: var(--correct);
     }
 
     .option-btn.wrong {
-      background: rgba(184, 75, 75, 0.12);
+      background: rgba(184, 75, 75, 0.14);
       border-color: var(--wrong);
     }
 
     .explanation {
       margin-top: 1rem;
-      padding: 0.95rem 1.15rem;
+      padding: 0.95rem 1.1rem;
       border-radius: 10px;
-      background: #eef3ef;
+      background: var(--paper-dark);
       border-left: 4px solid var(--sage);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       display: none;
     }
 
     .next-wrap {
-      margin-top: 1.2rem;
+      margin-top: 1.1rem;
       display: flex;
       justify-content: flex-end;
     }
@@ -325,47 +499,32 @@
       font-family: "Playfair Display", serif;
       font-size: 1.8rem;
       font-weight: 700;
-      margin: 0 auto 0.9rem;
+      margin: 0 auto 0.8rem;
       color: var(--sage);
     }
 
-    /* Memory Match Puzzle Game */
+    /* Match Game */
     .match-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.7rem;
+      gap: 0.65rem;
       margin: 1rem 0;
     }
 
-    @media (max-width: 560px) {
-      .match-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      h1 {
-        font-size: 2.25rem;
-      }
-    }
-
     .match-card {
-      height: 92px;
+      height: 88px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--paper-dark);
       color: var(--ink);
       font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.5rem;
+      font-size: 0.82rem;
+      padding: 0.45rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .match-card:hover:not(.matched):not(.flipped) {
-      transform: translateY(-2px);
-      border-color: var(--terracotta);
     }
 
     .match-card.flipped {
@@ -374,7 +533,7 @@
     }
 
     .match-card.matched {
-      background: #e6efe8;
+      background: rgba(92, 122, 103, 0.16);
       border-color: var(--sage);
       color: var(--sage);
       cursor: default;
@@ -384,24 +543,54 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.6rem;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
-    /* Subscribe Footer Banner */
+    /* Fact Box */
+    .fact-box {
+      background: var(--paper);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 0.9rem 0 1.1rem;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+
+    /* Floating Back to Top */
+    .top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px var(--shadow);
+      display: none;
+      z-index: 90;
+    }
+
     .subscribe-card {
       text-align: center;
-      background: #f4ebe0;
-      border: 1.5px dashed var(--terracotta);
+      border-style: dashed;
+      border-color: var(--terracotta);
     }
 
     footer {
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 2rem;
+      margin-top: 1.5rem;
     }
 
     footer a {
@@ -409,371 +598,23 @@
       font-weight: 600;
       text-decoration: none;
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <!-- Hero -->
-    <header class="tape">
-      <div class="handwritten">✦ Filipino-led sci-comm notebook ✦</div>
-      <h1>Synapse <em>&amp;</em> Ink</h1>
-      <p class="subtitle">
-        Translating neuroscience, clinical pharmacology, and brain myths into cozy, honest stories about the neurodivergent mind.
-      </p>
-      <div class="cta-row">
-        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
-          Read on Substack ↗
-        </a>
-        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener" class="btn btn-outline">
-          @synapseandink on IG
-        </a>
-        <a href="#quiz" class="btn btn-terracotta">
-          Play the Quiz ↓
-        </a>
-      </div>
-    </header>
 
-    <!-- Mission & Vision Tabs -->
-    <section class="notebook-card tape">
-      <div class="handwritten">01 · Open the cover</div>
-      <h2 class="section-title">Why Synapse &amp; Ink Exists</h2>
-      <p class="section-desc">Tap a notebook tab below to flip between our mission, vision, and story.</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="mission">Mission</button>
-        <button class="tab-btn" data-tab="vision">Vision</button>
-        <button class="tab-btn" data-tab="about">About the Journal</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-mission">
-        <p>
-          To make peer-reviewed neuroscience and neuropharmacology approachable, stigma-free, and genuinely interesting—especially for Filipino teens and anyone trying to understand their own brain.
-        </p>
-      </div>
-      <div class="tab-panel" id="tab-vision">
-        <p>
-          A space where curiosity beats misinformation: where students can read sharp science writing, explore medical ethics, and play with interactive tools without feeling like they’re memorizing a textbook.
-        </p>
-      </div>
-      <div class="tab-panel" id="tab-about">
-        <p>
-          Born out of a desire to understand ADHD and executive function from the inside out. Instagram is our trailer; Substack is where the full essays live.
-        </p>
-      </div>
-    </section>
-
-    <!-- Winter Neuro-Myth Quiz -->
-    <section id="quiz" class="notebook-card">
-      <div class="handwritten">02 · Holiday edition</div>
-      <h2 class="section-title">Winter Neuro-Myth Quiz</h2>
-      <p class="section-desc">Five quick myths about holiday stress, Noche Buena sweets, Simbang Gabi sleep, and the ADHD brain.</p>
-
-      <div id="quiz-screen">
-        <div class="progress-wrap">
-          <span id="question-count">Question 1 of 5</span>
-          <span id="score-live">Score: 0</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-
-        <div class="question-text" id="question-text"></div>
-        <div class="options" id="options-container"></div>
-        <div class="explanation" id="explanation-box"></div>
-
-        <div class="next-wrap">
-          <button class="btn btn-primary" id="next-btn" style="display: none;">Next Question →</button>
-        </div>
-      </div>
-
-      <div id="results-screen" class="results">
-        <div class="score-circle" id="final-score">0/5</div>
-        <h3 id="result-title" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.4rem;"></h3>
-        <p id="result-message" style="color: var(--muted); margin-bottom: 1.2rem;"></p>
-        <div class="cta-row">
-          <button class="btn btn-outline" id="restart-btn">Retake Quiz</button>
-          <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
-            Read the Deep Dives →
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mini Puzzle Game -->
-    <section class="notebook-card tape">
-      <div class="handwritten">03 · Brain puzzle break</div>
-      <h2 class="section-title">Neuron Match Game</h2>
-      <p class="section-desc">Tap two cards to pair each neuroscience term with what it actually does.</p>
-
-      <div class="match-grid" id="match-grid"></div>
-
-      <div class="match-meta">
-        <span id="match-status">Pairs found: 0 / 4 · Moves: 0</span>
-        <button class="btn btn-outline" id="reset-match-btn">Shuffle Puzzle</button>
-      </div>
-    </section>
-
-    <!-- Interactive Fact Drawer -->
-    <section class="notebook-card">
-      <div class="handwritten">04 · Quick margin note</div>
-      <h2 class="section-title">Pull a Random Brain Fact</h2>
-      <p class="section-desc">Need a one-sentence dopamine hit? Press the stamp below.</p>
-      <div class="fact-box" id="fact-box">
-        Tap the button to reveal a margin note from the notebook.
-      </div>
-      <button class="btn btn-terracotta" id="fact-btn">Draw a Brain Fact ✦</button>
-    </section>
-
-    <!-- Subscribe CTA -->
-    <section class="notebook-card subscribe-card">
-      <div class="handwritten">psst… don’t stop at the trailer</div>
-      <h2 class="section-title">Read the Full Essays on Substack</h2>
-      <p class="section-desc" style="max-width: 520px; margin: 0.4rem auto 1.3rem;">
-        Instagram gives you the quick preview. Subscribe for free on Substack to get the full breakdowns on ADHD, dopamine, and brain chemistry straight to your inbox.
-      </p>
-      <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
-        Subscribe to Synapse &amp; Ink (Free) ↗
-      </a>
-    </section>
-
-    <footer>
-      <p>
-        © 2026 Synapse &amp; Ink ·
-        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener">Instagram</a> ·
-        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener">Substack</a>
-      </p>
-    </footer>
-  </div>
-
-  <script>
-    // 1. Mission / Vision tabs
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-      });
-    });
-
-    // 2. Winter Neuro-Myth Quiz
-    const questions = [
-      {
-        q: "MYTH OR FACT: Noche Buena sweets cause a 'sugar rush' that makes kids and ADHD brains hyperactive.",
-        options: [
-          "Fact — sugar floods the brain with instant dopamine.",
-          "Myth — double-blind studies show sugar doesn't cause hyperactivity."
-        ],
-        answer: 1,
-        explanation:
-          "<strong>Myth!</strong> Multiple double-blind studies found no direct link between sugar intake and hyperactivity. The 'rush' usually comes from the party environment, late bedtimes, and expectation."
-      },
-      {
-        q: "Why can Christmas break feel exhausting even when you have zero homework?",
-        options: [
-          "Your brain automatically loses energy reserves in December.",
-          "Losing school structure + holiday overstimulation taxes executive function."
-        ],
-        answer: 1,
-        explanation:
-          "<strong>Yes!</strong> School routines act like external scaffolding. Without them—plus loud reunions and late Simbang Gabi nights—your prefrontal cortex works overtime to stay regulated."
-      },
-      {
-        q: "MYTH OR FACT: Giving a thoughtful gift activates brain reward pathways similar to receiving one.",
-        options: [
-          "Fact — generosity triggers dopamine, serotonin, and oxytocin.",
-          "Myth — only receiving gifts activates reward circuitry."
-        ],
-        answer: 0,
-        explanation:
-          "<strong>Fact!</strong> Brain scans show altruistic acts trigger the mesolimbic reward pathway—often creating a longer-lasting 'warm glow' than buying something for yourself."
-      },
-      {
-        q: "How does skipping sleep for Simbang Gabi or holiday scrolling affect the ADHD brain?",
-        options: [
-          "It boosts focus through mild adrenaline.",
-          "It weakens prefrontal cortex control, making focus and regulation harder."
-        ],
-        answer: 1,
-        explanation:
-          "<strong>Spot on!</strong> Sleep loss hits the prefrontal cortex first—the exact area already working harder for attention, planning, and impulse control."
-      },
-      {
-        q: "MYTH OR FACT: Replaying the same Christmas song on loop can calm an overstimulated brain.",
-        options: [
-          "Fact — predictability lowers cognitive load.",
-          "Myth — repetition always increases brain fatigue."
-        ],
-        answer: 0,
-        explanation:
-          "<strong>Fact!</strong> Familiar tracks let your brain rest from predicting what comes next—which is why many people replay comfort songs during noisy seasons."
+    /* Phone Responsive Adjustments */
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.8rem 1.35rem;
+        text-align: center;
       }
-    ];
-
-    let qIndex = 0;
-    let qScore = 0;
-
-    const qCountEl = document.getElementById("question-count");
-    const qLiveEl = document.getElementById("score-live");
-    const qFillEl = document.getElementById("progress-fill");
-    const qTextEl = document.getElementById("question-text");
-    const qOptsEl = document.getElementById("options-container");
-    const qExpEl = document.getElementById("explanation-box");
-    const qNextBtn = document.getElementById("next-btn");
-    const quizScreen = document.getElementById("quiz-screen");
-    const resultsScreen = document.getElementById("results-screen");
-
-    function renderQuestion() {
-      const item = questions[qIndex];
-      qCountEl.textContent = `Question ${qIndex + 1} of ${questions.length}`;
-      qLiveEl.textContent = `Score: ${qScore}`;
-      qFillEl.style.width = `${(qIndex / questions.length) * 100}%`;
-      qTextEl.textContent = item.q;
-      qOptsEl.innerHTML = "";
-      qExpEl.style.display = "none";
-      qNextBtn.style.display = "none";
-
-      item.options.forEach((opt, idx) => {
-        const b = document.createElement("button");
-        b.className = "option-btn";
-        b.textContent = opt;
-        b.addEventListener("click", () => {
-          const all = qOptsEl.querySelectorAll(".option-btn");
-          all.forEach((el) => (el.disabled = true));
-          if (idx === item.answer) {
-            b.classList.add("correct");
-            qScore++;
-            qLiveEl.textContent = `Score: ${qScore}`;
-          } else {
-            b.classList.add("wrong");
-            all[item.answer].classList.add("correct");
-          }
-          qExpEl.innerHTML = item.explanation;
-          qExpEl.style.display = "block";
-          qNextBtn.textContent = qIndex === questions.length - 1 ? "See My Score →" : "Next Question →";
-          qNextBtn.style.display = "inline-flex";
-        });
-        qOptsEl.appendChild(b);
-      });
-    }
-
-    qNextBtn.addEventListener("click", () => {
-      qIndex++;
-      if (qIndex < questions.length) {
-        renderQuestion();
-      } else {
-        quizScreen.style.display = "none";
-        resultsScreen.style.display = "block";
-        document.getElementById("final-score").textContent = `${qScore}/${questions.length}`;
-        document.getElementById("result-title").textContent =
-          qScore === questions.length ? "Holiday Neuroscientist!" : qScore >= 3 ? "Sharp Cortex!" : "Myth-Busted!";
-        document.getElementById("result-message").textContent =
-          "Want the full pharmacology behind these? Head over to Synapse & Ink on Substack.";
+      .hero h1 {
+        font-size: 2.35rem;
       }
-    });
-
-    document.getElementById("restart-btn").addEventListener("click", () => {
-      qIndex = 0;
-      qScore = 0;
-      resultsScreen.style.display = "none";
-      quizScreen.style.display = "block";
-      renderQuestion();
-    });
-
-    renderQuestion();
-
-    // 3. Neuron Match Memory Game
-    const pairs = [
-      { id: 1, label: "Dopamine" },
-      { id: 1, label: "Motivation & Reward" },
-      { id: 2, label: "Prefrontal Cortex" },
-      { id: 2, label: "Focus & Planning" },
-      { id: 3, label: "Amygdala" },
-      { id: 3, label: "Threat & Emotion" },
-      { id: 4, label: "Hippocampus" },
-      { id: 4, label: "Memory Formation" }
-    ];
-
-    const grid = document.getElementById("match-grid");
-    const matchStatus = document.getElementById("match-status");
-    let flipped = [];
-    let matchedCount = 0;
-    let moves = 0;
-    let lockBoard = false;
-
-    function initMatchGame() {
-      grid.innerHTML = "";
-      flipped = [];
-      matchedCount = 0;
-      moves = 0;
-      lockBoard = false;
-      matchStatus.textContent = "Pairs found: 0 / 4 · Moves: 0";
-
-      const shuffled = [...pairs].sort(() => Math.random() - 0.5);
-      shuffled.forEach((item) => {
-        const card = document.createElement("button");
-        card.className = "match-card";
-        card.dataset.id = item.id;
-        card.dataset.label = item.label;
-        card.textContent = "?";
-
-        card.addEventListener("click", () => {
-          if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
-          card.classList.add("flipped");
-          card.textContent = item.label;
-          flipped.push(card);
-
-          if (flipped.length === 2) {
-            moves++;
-            lockBoard = true;
-            const [a, b] = flipped;
-            if (a.dataset.id === b.dataset.id) {
-              a.classList.add("matched");
-              b.classList.add("matched");
-              matchedCount++;
-              flipped = [];
-              lockBoard = false;
-              matchStatus.textContent =
-                matchedCount === 4
-                  ? `You matched them all in ${moves} moves! ✦`
-                  : `Pairs found: ${matchedCount} / 4 · Moves: ${moves}`;
-            } else {
-              setTimeout(() => {
-                a.classList.remove("flipped");
-                b.classList.remove("flipped");
-                a.textContent = "?";
-                b.textContent = "?";
-                flipped = [];
-                lockBoard = false;
-                matchStatus.textContent = `Pairs found: ${matchedCount} / 4 · Moves: ${moves}`;
-              }, 750);
-            }
-          }
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    document.getElementById("reset-match-btn").addEventListener("click", initMatchGame);
-    initMatchGame();
-
-    // 4. Random Brain Fact Drawer
-    const facts = [
-      "Your brain uses about 20% of your body's energy—even when you're just staring at the ceiling.",
-      "Body-doubling (studying near someone else) works partly because gentle social presence nudges focus.",
-      "The Yerkes-Dodson curve shows too little stress causes boredom—and too much causes shutdown.",
-      "Nostalgic Christmas scents hit the olfactory bulb, which connects directly to the memory center (hippocampus).",
-      "Crochet and repetitive crafts can act like tactile fidgets, lowering stress hormones while keeping hands busy."
-    ];
-    let lastFact = -1;
-    document.getElementById("fact-btn").addEventListener("click", () => {
-      let idx;
-      do {
-        idx = Math.floor(Math.random() * facts.length);
-      } while (idx === lastFact);
-      lastFact = idx;
-      document.getElementById("fact-box").textContent = facts[idx];
-    });
-  </script>
-</body>
-</html>
+      .subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-row {
+        justify-content: center;
+      }
+      .two-col {
+        grid-template-columns: 1fr
