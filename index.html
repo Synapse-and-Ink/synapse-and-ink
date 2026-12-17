@@ -3,530 +3,481 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse &amp; Ink — Interactive Neuroscience Notebook</title>
+  <title>Synapse &amp; Ink — Zine / Field Notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #faf6f0;
-      --paper-dot: #d8cbba;
-      --paper-dark: #f0e8dc;
-      --card: #fffdf9;
-      --ink: #2b2420;
-      --muted: #6b5e55;
-      --sage: #5c7a67;
-      --terracotta: #c26d55;
-      --gold: #d4a359;
-      --border: #dfd3c3;
-      --correct: #4f7758;
-      --wrong: #b84b4b;
-      --shadow: rgba(43, 36, 32, 0.07);
-      --tape: rgba(212, 163, 89, 0.42);
+      --paper: #f6f3ec;
+      --line: rgba(29, 78, 216, 0.11);
+      --margin: rgba(220, 38, 38, 0.28);
+      --sheet: #fffef9;
+      --ink: #171717;
+      --muted: #525252;
+      --pen: #1d4ed8;       /* ballpoint blue */
+      --hi: #fef08a;        /* highlighter yellow */
+      --red: #dc2626;       /* teacher red pen */
+      --tape: rgba(250, 235, 195, 0.72);
+      --border: #171717;
     }
 
     body.dark {
-      --paper: #141210;
-      --paper-dot: #2b2622;
-      --paper-dark: #1f1b18;
-      --card: #1a1715;
-      --ink: #f3ede5;
-      --muted: #b5a99d;
-      --sage: #84a990;
-      --terracotta: #de8a73;
-      --gold: #e0b46d;
-      --border: #332d28;
-      --correct: #6fa17a;
-      --wrong: #d96b6b;
-      --shadow: rgba(0, 0, 0, 0.4);
-      --tape: rgba(224, 180, 109, 0.25);
+      --paper: #121211;
+      --line: rgba(255, 255, 255, 0.06);
+      --margin: rgba(239, 68, 68, 0.25);
+      --sheet: #1b1b19;
+      --ink: #f4f1ea;
+      --muted: #a8a29e;
+      --pen: #60a5fa;
+      --hi: rgba(250, 204, 21, 0.28);
+      --red: #f87171;
+      --tape: rgba(217, 199, 152, 0.22);
+      --border: #e7e5e4;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Inter", sans-serif;
       color: var(--ink);
       background-color: var(--paper);
-      background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
-      background-size: 22px 22px;
-      line-height: 1.6;
+      background-image:
+        linear-gradient(90deg, transparent 58px, var(--margin) 58px, var(--margin) 59px, transparent 59px),
+        repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
+      line-height: 1.58;
       min-height: 100vh;
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* Subtle photocopier grain */
     .grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 500; opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      position: fixed; inset: 0; pointer-events: none; z-index: 900; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Loading Curtain */
-    #loader {
-      position: fixed; inset: 0; z-index: 1000; background: var(--paper);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.7s ease;
-    }
-    #loader.done { opacity: 0; transform: translateY(-100%); visibility: hidden; pointer-events: none; }
-    .loader-marquee { overflow: hidden; background: var(--sage); color: #fff; padding: 0.65rem 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; white-space: nowrap; }
-    .loader-marquee-track { display: inline-block; animation: marquee 16s linear infinite; }
-    .loader-marquee-track span { margin: 0 1.5rem; }
-    .loader-center { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .loader-title { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem, 6vw, 3.8rem); color: var(--ink); z-index: 2; background: var(--paper); padding: 0.3rem 1.2rem; }
-    .loader-title em { color: var(--sage); font-style: italic; }
-    .loader-sub { font-family: "Caveat", cursive; font-size: 1.4rem; color: var(--terracotta); z-index: 2; background: var(--paper); padding: 0 0.8rem; }
-    .loader-lines { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-evenly; pointer-events: none; }
-    .loader-line { height: 1px; background: var(--border); width: 100%; transform: scaleX(0); transform-origin: left center; animation: drawLine 1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .loader-line.right { transform-origin: right center; animation-delay: 0.12s; }
-    @keyframes drawLine { to { transform: scaleX(1); } }
+    .mono { font-family: "Space Mono", monospace; }
+    .serif { font-family: "Instrument Serif", Georgia, serif; }
+    .scrawl { font-family: "Reenie Beanie", cursive; }
+    mark { background: var(--hi); color: var(--ink); padding: 0 0.2em; }
 
-    #scroll-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--sage), var(--terracotta), var(--gold)); z-index: 200; }
-
-    /* Sticky Nav */
-    .navbar {
+    /* Top Zine Strip */
+    .topstrip {
       position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--card) 92%, transparent);
-      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 0.65rem 1.25rem;
+      background: var(--sheet); border-bottom: 1.5px solid var(--border);
+      padding: 0.55rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
     }
-    .nav-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
-    .brand { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
-    .brand em { color: var(--sage); }
-    .nav-links { display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.05em; }
-    .nav-links a { color: var(--muted); text-decoration: none; transition: color 0.15s ease; }
-    .nav-links a:hover { color: var(--terracotta); }
-    .mode-btn { background: var(--paper-dark); color: var(--ink); border: 1px solid var(--border); border-radius: 999px; padding: 0.28rem 0.72rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .topstrip a {
+      font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--ink);
+      text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .topstrip a:hover { color: var(--pen); text-decoration: underline; }
+    .nav-links { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+    .mode-btn {
+      font-family: "Space Mono", monospace; font-size: 0.72rem; background: var(--ink);
+      color: var(--sheet); border: 1.5px solid var(--border); padding: 0.25rem 0.6rem; cursor: pointer;
+    }
 
     /* Ticker */
-    .marquee-wrap { overflow: hidden; border-bottom: 1px solid var(--border); background: var(--sage); color: #fff; padding: 0.42rem 0; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
-    .marquee-track { display: inline-block; animation: marquee 26s linear infinite; }
-    .marquee-track span { margin: 0 1.4rem; }
-    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    .ticker {
+      overflow: hidden; background: var(--ink); color: var(--sheet);
+      font-family: "Space Mono", monospace; font-size: 0.72rem; padding: 0.35rem 0;
+      white-space: nowrap; letter-spacing: 0.08em; border-bottom: 1.5px solid var(--border);
+    }
+    .ticker-track { display: inline-block; animation: scroll 28s linear infinite; }
+    .ticker-track span { margin: 0 1.4rem; }
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 5rem 4.8rem; }
 
-    /* Safe Scroll Reveal */
-    .motion-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    .motion-ready .reveal.in-view { opacity: 1; transform: translateY(0); }
+    /* Scrap / Masking Tape */
+    .scrap {
+      background: var(--sheet); border: 1.5px solid var(--border);
+      padding: 1.6rem; position: relative; margin-bottom: 2.5rem;
+    }
+    .tape-top::before {
+      content: ""; position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+      width: 96px; height: 22px; background: var(--tape); border: 1px solid rgba(0,0,0,0.08);
+    }
+    .tilt-l { transform: rotate(-0.8deg); }
+    .tilt-r { transform: rotate(0.9deg); }
+    .tilt-l:hover, .tilt-r:hover { transform: rotate(0deg); transition: transform 0.2s ease; }
 
-    .tape { position: relative; }
-    .tape::before {
-      content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
-      width: 112px; height: 22px; background: var(--tape);
-      border-left: 2px dotted rgba(255,255,255,0.5); border-right: 2px dotted rgba(255,255,255,0.5); pointer-events: none;
+    .stamp {
+      display: inline-block; font-family: "Space Mono", monospace; font-size: 0.7rem;
+      text-transform: uppercase; letter-spacing: 0.06em; border: 1.5px solid var(--red);
+      color: var(--red); padding: 0.18rem 0.5rem; transform: rotate(-2deg); margin-bottom: 0.75rem;
     }
 
-    .handwritten { font-family: "Caveat", cursive; font-size: 1.32rem; color: var(--terracotta); }
-    .card { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 2rem; margin-bottom: 2.2rem; box-shadow: 0 12px 28px var(--shadow); }
-    .section-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.8rem; margin-bottom: 0.3rem; }
-    .section-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 1.2rem; }
-
     /* Hero */
-    .hero { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 2rem; align-items: center; padding: 2.5rem; }
-    .hero h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.35rem, 5vw, 3.55rem); line-height: 1.06; margin: 0.35rem 0 0.85rem; }
-    .hero h1 em { color: var(--sage); font-style: italic; }
-    .subtitle { color: var(--muted); font-size: 1.02rem; margin-bottom: 1.5rem; max-width: 520px; }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 2rem; align-items: start;
+      border-bottom: 2px solid var(--border); padding-bottom: 2.4rem; margin-bottom: 2.6rem;
+    }
+    .hero-title {
+      font-family: "Instrument Serif", Georgia, serif; font-size: clamp(3.1rem, 7vw, 5.4rem);
+      line-height: 0.94; letter-spacing: -0.02em; margin: 0.3rem 0 0.8rem;
+    }
+    .hero-title em { color: var(--pen); font-style: italic; }
+    .hero-lead { font-size: 1rem; max-width: 500px; margin-bottom: 1.3rem; }
+    .meta-row { font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 
-    .brain-frame { background: var(--paper); border: 1.5px dashed var(--border); border-radius: 16px; padding: 1.2rem; text-align: center; transform: perspective(700px) rotate(1.5deg); transition: transform 0.2s ease; cursor: grab; }
-    .brain-svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto 0.45rem; }
-    .float-slow { animation: floatY 4.2s ease-in-out infinite; }
-    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-    .caption-hand { font-family: "Caveat", cursive; font-size: 1.12rem; color: var(--muted); }
+    .polaroid {
+      background: #fff; color: #171717; border: 1.5px solid #171717;
+      padding: 0.8rem 0.8rem 1.8rem; transform: rotate(2.4deg);
+      box-shadow: 4px 4px 0 var(--border); text-align: center; position: relative;
+    }
+    .polaroid-img {
+      background: #f3f0e8; border: 1px dashed #999; aspect-ratio: 4 / 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1rem; font-family: "Space Mono", monospace; font-size: 0.72rem; color: #555;
+    }
+    .polaroid-cap { font-family: "Reenie Beanie", cursive; font-size: 1.45rem; margin-top: 0.55rem; color: #171717; }
 
-    .cta-row { display: flex; gap: 0.65rem; flex-wrap: wrap; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; padding: 0.68rem 1.25rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px var(--shadow); }
-    .btn-primary { background: var(--sage); color: #fff; }
-    .btn-terracotta { background: var(--terracotta); color: #fff; }
-    .btn-outline { background: transparent; color: var(--ink); border-color: var(--border); }
+    /* Buttons (Flat Zine Style) */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      font-family: "Space Mono", monospace; font-size: 0.76rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      padding: 0.55rem 1rem; border: 1.5px solid var(--border);
+      background: var(--sheet); color: var(--ink); text-decoration: none;
+      cursor: pointer; box-shadow: 2px 2px 0 var(--border); transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--border); }
+    .btn:active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--border); }
+    .btn-ink { background: var(--ink); color: var(--sheet); }
+    .btn-blue { background: var(--pen); color: #fff; border-color: var(--pen); box-shadow: 2px 2px 0 var(--border); }
+    .btn-hi { background: var(--hi); color: #171717; }
+    .btn-row { display: flex; gap: 0.65rem; flex-wrap: wrap; }
 
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; align-items: stretch; }
-    .two-col > .card { margin-bottom: 2.2rem; display: flex; flex-direction: column; }
+    /* Section Header (Asymmetric) */
+    .sec-head { display: flex; align-items: baseline; gap: 0.9rem; border-bottom: 1.5px solid var(--border); padding-bottom: 0.45rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+    .sec-num { font-family: "Space Mono", monospace; font-size: 0.8rem; color: var(--pen); font-weight: 700; }
+    .sec-title { font-family: "Instrument Serif", Georgia, serif; font-size: 2.15rem; line-height: 1; }
+    .sec-note { font-family: "Reenie Beanie", cursive; font-size: 1.45rem; color: var(--red); margin-left: auto; }
 
-    /* Spotlight Deck */
-    .chapter-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .pill-btn { padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid var(--border); background: var(--paper); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .pill-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
-    .chapter-stage { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.45rem; display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; transition: opacity 0.2s ease, transform 0.2s ease; }
-    .chapter-stage.switching { opacity: 0.2; transform: translateX(10px); }
-    .chapter-num { font-family: "Playfair Display", serif; font-size: 2.6rem; font-weight: 700; color: var(--sage); line-height: 1; min-width: 68px; }
-    .chapter-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; gap: 0.6rem; flex-wrap: wrap; }
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+
+    /* Spotlight Index */
+    .pills { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .pill {
+      font-family: "Space Mono", monospace; font-size: 0.72rem; padding: 0.3rem 0.65rem;
+      border: 1.5px solid var(--border); background: transparent; color: var(--ink); cursor: pointer;
+    }
+    .pill.active { background: var(--hi); color: #171717; font-weight: 700; }
+    .spotlight-body { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); padding: 1rem 0; margin-bottom: 1rem; }
+    .big-num { font-family: "Instrument Serif", serif; font-size: 2.8rem; line-height: 0.9; color: var(--pen); }
 
     /* EEG Canvas */
-    #eeg-canvas { width: 100%; height: 150px; background: var(--paper); border: 1.5px dashed var(--border); border-radius: 12px; display: block; margin-bottom: 0.85rem; }
-    .eeg-info { font-size: 0.9rem; color: var(--muted); background: var(--paper-dark); padding: 0.75rem 0.95rem; border-radius: 10px; border-left: 3px solid var(--sage); }
+    #eeg-canvas { width: 100%; height: 145px; border: 1.5px solid var(--border); background: var(--paper); display: block; margin-bottom: 0.75rem; }
+    .note-strip { font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); border-left: 3px solid var(--pen); padding: 0.45rem 0.75rem; background: var(--paper); }
 
-    /* Stroop Test */
-    .stroop-box { background: var(--paper); border: 1.5px dashed var(--border); border-radius: 12px; padding: 1.25rem; text-align: center; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 0.85rem; }
-    #stroop-word { font-family: "Playfair Display", serif; font-size: 2.3rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.75rem; }
-    .stroop-colors { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
-    .color-chip { padding: 0.45rem 0.95rem; border-radius: 8px; border: 1.5px solid var(--border); background: var(--card); color: var(--ink); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
-    .color-chip:hover { border-color: var(--ink); }
+    /* Stroop */
+    .stroop-stage { border: 1.5px dashed var(--border); background: var(--paper); padding: 1.2rem; text-align: center; min-height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 0.75rem; }
+    #stroop-word { font-family: "Space Mono", monospace; font-size: 2rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .stroop-btns { display: flex; gap: 0.45rem; flex-wrap: wrap; justify-content: center; }
 
-    /* Articles Grid */
-    .articles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
-    .article-card { background: var(--paper); border: 1.5px solid var(--border); border-radius: 14px; padding: 1.3rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.18s ease, border-color 0.18s ease; }
-    .article-card:hover { transform: translateY(-3px); border-color: var(--sage); }
-    .article-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.4rem; }
-    .article-card h3 { font-family: "Playfair Display", serif; font-size: 1.25rem; margin-bottom: 0.45rem; }
-    .article-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    /* Articles */
+    .article-item { border-bottom: 1px dashed var(--border); padding: 1rem 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+    .article-item:last-child { border-bottom: none; }
+    .article-item h3 { font-family: "Instrument Serif", serif; font-size: 1.6rem; line-height: 1.1; margin: 0.2rem 0; }
+    .article-item p { font-size: 0.92rem; color: var(--muted); max-width: 600px; }
 
-    /* Article Reader Modal */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 18, 16, 0.65); backdrop-filter: blur(4px); z-index: 600; display: none; align-items: center; justify-content: center; padding: 1.2rem; }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet { background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; max-width: 680px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
-    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
-    .modal-body p { margin-bottom: 1rem; font-size: 0.97rem; color: var(--ink); }
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 800; display: none; align-items: center; justify-content: center; padding: 1rem; }
+    .modal.open { display: flex; }
+    .modal-sheet { background: var(--sheet); border: 2px solid var(--border); max-width: 680px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 1.8rem; box-shadow: 6px 6px 0 var(--border); }
+    .modal-body p { margin-bottom: 0.95rem; font-size: 0.96rem; }
 
-    /* Ethics Dilemma */
-    .dilemma-q { font-family: "Playfair Display", serif; font-size: 1.28rem; margin-bottom: 1rem; }
-    .dilemma-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-    .dilemma-result { margin-top: 1rem; padding: 1rem 1.2rem; background: var(--paper-dark); border-left: 4px solid var(--terracotta); border-radius: 10px; font-size: 0.92rem; display: none; }
+    /* Ethics */
+    .ethics-res { margin-top: 0.9rem; padding: 0.85rem 1rem; background: var(--hi); color: #171717; border: 1.5px solid #171717; font-size: 0.9rem; display: none; }
 
     /* Quiz & Match */
-    .progress-wrap { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.45rem; }
-    .progress-bar { width: 100%; height: 7px; background: var(--paper-dark); border-radius: 999px; overflow: hidden; margin-bottom: 1.1rem; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sage), var(--terracotta)); width: 0%; transition: width 0.3s ease; }
-    .question-text { font-family: "Playfair Display", serif; font-size: 1.2rem; margin-bottom: 0.9rem; }
-    .options { display: grid; gap: 0.6rem; }
-    .option-btn { width: 100%; text-align: left; padding: 0.85rem 1rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.92rem; cursor: pointer; }
-    .option-btn.correct { background: rgba(79, 119, 88, 0.16); border-color: var(--correct); }
-    .option-btn.wrong { background: rgba(184, 75, 75, 0.14); border-color: var(--wrong); }
-    .explanation { margin-top: 0.9rem; padding: 0.9rem 1.05rem; border-radius: 10px; background: var(--paper-dark); border-left: 4px solid var(--sage); font-size: 0.9rem; display: none; }
-    .next-wrap { margin-top: 1rem; display: flex; justify-content: flex-end; }
-    .results { text-align: center; display: none; }
-    .score-circle { width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--sage); display: flex; align-items: center; justify-content: center; font-family: "Playfair Display", serif; font-size: 1.75rem; font-weight: 700; margin: 0 auto 0.75rem; color: var(--sage); }
+    .opt-btn { width: 100%; text-align: left; padding: 0.65rem 0.8rem; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-size: 0.88rem; margin-bottom: 0.45rem; cursor: pointer; }
+    .opt-btn.correct { background: #dcfce7; color: #14532d; border-color: #15803d; }
+    .opt-btn.wrong { background: #fee2e2; color: #7f1d1d; border-color: #b91c1c; }
+    .match-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: 0.8rem 0; }
+    .match-card { height: 76px; border: 1.5px solid var(--border); background: var(--paper); color: var(--ink); font-family: "Space Mono", monospace; font-size: 0.72rem; padding: 0.35rem; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .match-card.flipped { background: var(--hi); color: #171717; font-weight: 700; }
+    .match-card.matched { background: var(--ink); color: var(--sheet); cursor: default; }
 
-    .match-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.65rem; margin: 1rem 0; }
-    .match-card { height: 84px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--paper-dark); color: var(--ink); font-weight: 600; font-size: 0.8rem; padding: 0.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .match-card.flipped { background: var(--card); border-color: var(--terracotta); }
-    .match-card.matched { background: rgba(92, 122, 103, 0.16); border-color: var(--sage); color: var(--sage); cursor: default; }
-    .match-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; font-size: 0.86rem; color: var(--muted); }
+    footer { border-top: 1.5px solid var(--border); padding-top: 1.2rem; font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    footer a { color: var(--pen); text-decoration: none; }
 
-    .top-btn { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--sage); color: #fff; border: none; font-size: 1.1rem; cursor: pointer; box-shadow: 0 6px 16px var(--shadow); display: none; z-index: 90; }
-    .subscribe-card { text-align: center; border-style: dashed; border-color: var(--terracotta); }
-    footer { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1.5rem; }
-    footer a { color: var(--sage); font-weight: 600; text-decoration: none; }
-
-    @media (max-width: 800px) {
-      .hero { grid-template-columns: 1fr; padding: 1.8rem 1.3rem; text-align: center; }
-      .subtitle { margin-left: auto; margin-right: auto; }
-      .cta-row { justify-content: center; }
-      .two-col, .articles-grid, .dilemma-opts { grid-template-columns: 1fr; }
-      .chapter-stage { grid-template-columns: 1fr; }
+    @media (max-width: 780px) {
+      body { background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px); }
+      .wrap { padding: 1.4rem 1rem 4rem; }
+      .hero, .grid-2, .article-item { grid-template-columns: 1fr; }
+      .polaroid { max-width: 300px; margin: 0 auto; }
       .match-grid { grid-template-columns: repeat(2, 1fr); }
-      .card { padding: 1.4rem; }
+      .sec-note { margin-left: 0; width: 100%; }
     }
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <div id="scroll-bar" aria-hidden="true"></div>
 
-  <!-- Kinetic Loading Curtain -->
-  <div id="loader" aria-hidden="true">
-    <div class="loader-marquee"><div class="loader-marquee-track"><span>SYNAPSE &amp; INK · VOL. 01</span><span>NEUROSCIENCE NOTEBOOK</span><span>SYNAPSE &amp; INK · VOL. 01</span><span>NEUROSCIENCE NOTEBOOK</span></div></div>
-    <div class="loader-center">
-      <div class="loader-lines"><div class="loader-line"></div><div class="loader-line right"></div><div class="loader-line"></div><div class="loader-line right"></div></div>
-      <div class="loader-title">Synapse <em>&amp;</em> Ink</div>
-      <div class="loader-sub">opening field journal…</div>
-    </div>
-    <div class="loader-marquee"><div class="loader-marquee-track"><span>FILIPINO-LED SCI-COMM</span><span>NEUROETHICS &amp; ADHD</span><span>FILIPINO-LED SCI-COMM</span><span>NEUROETHICS &amp; ADHD</span></div></div>
-  </div>
-
-  <!-- Sticky Nav -->
-  <nav class="navbar">
-    <div class="nav-inner">
-      <a href="#top" class="brand">Synapse <em>&amp;</em> Ink</a>
-      <div class="nav-links">
-        <a href="#spotlight">SPOTLIGHT</a>
-        <a href="#lab">THE LAB</a>
-        <a href="#articles">ARTICLES</a>
-        <a href="#ethics">ETHICS</a>
-        <a href="#quiz">QUIZ</a>
-        <button class="mode-btn" id="mode-btn">☾ Dark</button>
-      </div>
+  <nav class="topstrip">
+    <a href="#top" style="font-weight: 700;">SYNAPSE &amp; INK // ZINE</a>
+    <div class="nav-links">
+      <a href="#spotlight">01.PH</a>
+      <a href="#lab">02.LAB</a>
+      <a href="#articles">03.READ</a>
+      <a href="#ethics">04.ETHICS</a>
+      <a href="#games">05.PLAY</a>
+      <button class="mode-btn" id="mode-btn">NIGHT</button>
     </div>
   </nav>
 
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>✦ SYNAPSE &amp; INK</span><span>FILIPINO NEUROSCIENTISTS</span><span>EEG &amp; STROOP LAB</span><span>MEDICAL ETHICS</span><span>ON-SITE ESSAYS</span>
-      <span>✦ SYNAPSE &amp; INK</span><span>FILIPINO NEUROSCIENTISTS</span><span>EEG &amp; STROOP LAB</span><span>MEDICAL ETHICS</span><span>ON-SITE ESSAYS</span>
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>EST. 2025 · MANILA, PH</span><span>★</span><span>NO TEXTBOOK JARGON</span><span>★</span>
+      <span>ADHD · NEUROPHARMACOLOGY · ETHICS</span><span>★</span><span>@SYNAPSEANDINK</span><span>★</span>
+      <span>EST. 2025 · MANILA, PH</span><span>★</span><span>NO TEXTBOOK JARGON</span><span>★</span>
+      <span>ADHD · NEUROPHARMACOLOGY · ETHICS</span><span>★</span><span>@SYNAPSEANDINK</span><span>★</span>
     </div>
   </div>
 
-  <div class="container" id="top">
+  <main class="wrap" id="top">
     <!-- Hero -->
-    <header class="card hero tape">
+    <header class="hero">
       <div>
-        <div class="handwritten">✦ Filipino-led sci-comm notebook ✦</div>
-        <h1>Synapse <em>&amp;</em> Ink</h1>
-        <p class="subtitle">
-          How the brain works, who studies it in the Philippines, and the ethics of what we build next—served in a cozy, interactive notebook.
+        <div class="stamp">ISSUE 03 // DEC 2026</div>
+        <div class="meta-row">
+          <span>MANILA, PHILIPPINES</span>
+          <span>BY @SYNAPSEANDINK</span>
+        </div>
+        <h1 class="hero-title">Synapse<br /><em>&amp; Ink</em></h1>
+        <p class="hero-lead">
+          A student-run neuroscience zine trying to figure out why our brains work the way they do—from <mark>under-aroused ADHD nights</mark> to the Filipino scientists mapping the mind.
         </p>
-        <div class="cta-row">
-          <a href="#articles" class="btn btn-primary">Read Essays Here ↓</a>
-          <a href="#lab" class="btn btn-terracotta">Try the Lab</a>
-          <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-outline">Substack ↗</a>
+        <div class="btn-row">
+          <a href="#articles" class="btn btn-ink">Read Essays ↓</a>
+          <a href="#lab" class="btn btn-hi">Open the Lab</a>
+          <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn">Substack ↗</a>
         </div>
       </div>
-      <div class="brain-frame" id="brain-tilt">
-        <svg class="brain-svg float-slow" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ink sketch of a brain">
-          <circle cx="130" cy="108" r="82" fill="var(--sage)" opacity="0.12" />
-          <circle cx="152" cy="86" r="28" fill="var(--terracotta)" opacity="0.14" />
-          <path d="M88 148 C62 146, 46 128, 48 104 C46 80, 62 58, 86 54 C96 36, 122 30, 142 38 C164 32, 188 44, 194 64 C214 70, 222 92, 212 114 C210 132, 194 146, 174 146 C168 158, 152 166, 134 162 C118 168, 98 162, 88 148 Z" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M76 88 C86 80, 102 82, 108 94" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M126 52 C118 68, 124 88, 138 96" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M156 58 C168 62, 174 74, 168 88" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M90 120 C102 112, 118 118, 124 132" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M144 126 C156 116, 174 118, 186 128" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" />
-          <path d="M128 162 C130 180, 126 192, 120 202" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-          <path d="M144 162 C146 178, 144 190, 140 202" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" />
-          <path d="M40 50 L44 60 L54 64 L44 68 L40 78 L36 68 L26 64 L36 60 Z" fill="var(--terracotta)" opacity="0.85" />
-          <circle cx="218" cy="48" r="4" fill="var(--gold)" />
-          <circle cx="228" cy="156" r="3" fill="var(--sage)" />
-        </svg>
-        <div class="caption-hand">fig. 01 — hover to tilt</div>
+
+      <!-- Swap the placeholder div below with <img src="your-sketch.png" style="width:100%;"> once you scan a real doodle! -->
+      <div class="polaroid">
+       <div class="polaroid-img" style="background: transparent; border: none; padding: 0;">
+  <img src="brain.jpg" alt="Smiling hand-drawn brain doodle" style="width: 100%; display: block; mix-blend-mode: multiply;" />
+</div>
+        <div class="polaroid-cap">fig. 01 — late night notes</div>
       </div>
     </header>
 
-    <!-- Filipino Neuroscientists Spotlight (PREV / NEXT Deck) -->
-    <section id="spotlight" class="card tape reveal">
-      <div class="handwritten">01 · Coming Next Project</div>
-      <h2 class="section-title">Neuroscientists in the Philippines</h2>
-      <p class="section-desc">Use <strong>PREV / NEXT</strong> to flip through our upcoming spotlight series on local brain science and neurology.</p>
-      <div class="chapter-pills" id="chapter-pills"></div>
-      <div class="chapter-stage" id="chapter-stage">
-        <div class="chapter-num" id="chapter-num">01</div>
+    <!-- 01. Filipino Neuroscientists Spotlight -->
+    <section id="spotlight" class="scrap tape-top tilt-l">
+      <div class="sec-head">
+        <span class="sec-num">01 //</span>
+        <h2 class="sec-title">Neuroscientists in the Philippines</h2>
+        <span class="sec-note">← next series!</span>
+      </div>
+      <div class="pills" id="chapter-pills"></div>
+      <div class="spotlight-body">
+        <div class="big-num" id="chapter-num">01</div>
         <div>
-          <h3 id="chapter-title" style="font-family: 'Playfair Display', serif; font-size: 1.38rem; margin-bottom: 0.35rem;"></h3>
-          <p id="chapter-body" style="color: var(--muted);"></p>
+          <h3 class="serif" id="chapter-title" style="font-size: 1.55rem; margin-bottom: 0.25rem;"></h3>
+          <p id="chapter-body" style="font-size: 0.94rem; color: var(--muted);"></p>
         </div>
       </div>
-      <div class="chapter-controls">
-        <button class="btn btn-outline" id="prev-chapter">← PREV</button>
-        <span id="chapter-counter" style="font-size: 0.85rem; color: var(--muted); font-weight: 600;">1 / 3</span>
-        <button class="btn btn-outline" id="next-chapter">NEXT →</button>
-      </div>
-    </section>
-
-    <!-- THE LAB: EEG Visualizer + Stroop Challenge -->
-    <div id="lab" class="two-col">
-      <section class="card reveal">
-        <div class="handwritten">02 · Live Ink Wave</div>
-        <h2 class="section-title">EEG Brainwave Visualizer</h2>
-        <p class="section-desc">Toggle between brain states to watch how electrical frequencies shift.</p>
-        <div class="chapter-pills" id="eeg-pills">
-          <button class="pill-btn active" data-wave="alpha">Alpha</button>
-          <button class="pill-btn" data-wave="beta">Beta</button>
-          <button class="pill-btn" data-wave="theta">Theta</button>
-          <button class="pill-btn" data-wave="delta">Delta</button>
-        </div>
-        <canvas id="eeg-canvas" width="460" height="150"></canvas>
-        <div class="eeg-info" id="eeg-info"><strong>Alpha (8–12 Hz):</strong> Relaxed, calm wakefulness—like crocheting or listening to comfort music.</div>
-      </section>
-
-      <section class="card reveal">
-        <div class="handwritten">03 · Executive Function Test</div>
-        <h2 class="section-title">Stroop Effect Challenge</h2>
-        <p class="section-desc">Tap the <strong>INK COLOR</strong>—not the word! Five fast rounds to test prefrontal cortex inhibition.</p>
-        <div class="stroop-box" id="stroop-box">
-          <div id="stroop-word" style="color: var(--ink);">READY?</div>
-          <div class="stroop-colors" id="stroop-colors" style="display: none;"></div>
-          <button class="btn btn-terracotta" id="stroop-start">Start 5-Round Test</button>
-        </div>
-        <div class="eeg-info" id="stroop-info">Average healthy adult Stroop interference adds ~150–300 ms. See how your brain handles the clash!</div>
-      </section>
-    </div>
-
-    <!-- ON-SITE ARTICLES (Read Directly Here!) -->
-    <section id="articles" class="card tape reveal">
-      <div class="handwritten">04 · Read on the page</div>
-      <h2 class="section-title">Featured Articles &amp; Field Notes</h2>
-      <p class="section-desc">Not just links to Substack—read complete essays directly inside the notebook below.</p>
-      <div class="articles-grid">
-        <article class="article-card">
-          <div>
-            <div class="article-tag">ADHD &amp; Pharmacology</div>
-            <h3>The Under-Aroused Mind</h3>
-            <p>Why the ADHD brain chases novelty, and how stochastic resonance and the Yerkes-Dodson curve explain why "calm" environments can feel exhausting.</p>
-          </div>
-          <button class="btn btn-primary open-article" data-id="under-aroused">Read Essay →</button>
-        </article>
-        <article class="article-card">
-          <div>
-            <div class="article-tag">Medical Ethics</div>
-            <h3>When Brain Data Meets School Rules</h3>
-            <p>As focus-tracking wearables and AI screening tools grow cheaper, what does cognitive privacy mean for Filipino students?</p>
-          </div>
-          <button class="btn btn-outline open-article" data-id="brain-data">Read Essay →</button>
-        </article>
+      <div class="btn-row" style="justify-content: space-between; align-items: center;">
+        <button class="btn" id="prev-chapter">← PREV</button>
+        <span class="mono" id="chapter-counter" style="font-size: 0.74rem;">1 / 3</span>
+        <button class="btn" id="next-chapter">NEXT →</button>
       </div>
     </section>
 
-    <!-- MEDICAL ETHICS DILEMMA CARD -->
-    <section id="ethics" class="card reveal">
-      <div class="handwritten">05 · Neuro-Ethics Corner</div>
-      <h2 class="section-title">Pick a Side: The Dilemma Card</h2>
-      <p class="section-desc">Real bioethics rarely has one easy answer. Vote below to see both frameworks.</p>
-      <div class="dilemma-q">Should schools be allowed to use affordable EEG headbands to help detect which students are struggling to focus?</div>
-      <div class="dilemma-opts">
-        <button class="btn btn-outline dilemma-btn" data-choice="allow">Allow it (with consent) to help struggling learners early</button>
-        <button class="btn btn-outline dilemma-btn" data-choice="ban">Keep brainwaves out of classrooms to protect student privacy</button>
+    <!-- 02. The Lab -->
+    <section id="lab">
+      <div class="sec-head">
+        <span class="sec-num">02 //</span>
+        <h2 class="sec-title">The Scrapbook Lab</h2>
+        <span class="sec-note">poke around</span>
       </div>
-      <div class="dilemma-result" id="dilemma-result"></div>
+      <div class="grid-2">
+        <div class="scrap tilt-l" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.4rem;">EXP. A — EEG WAVEFORM</div>
+          <div class="pills" id="eeg-pills">
+            <button class="pill active" data-wave="alpha">Alpha</button>
+            <button class="pill" data-wave="beta">Beta</button>
+            <button class="pill" data-wave="theta">Theta</button>
+            <button class="pill" data-wave="delta">Delta</button>
+          </div>
+          <canvas id="eeg-canvas" width="440" height="145"></canvas>
+          <div class="note-strip" id="eeg-info"><strong>Alpha (8–12 Hz):</strong> Calm wakefulness—like crocheting or listening to one song on repeat.</div>
+        </div>
+
+        <div class="scrap tilt-r" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.4rem;">EXP. B — STROOP TEST</div>
+          <div class="stroop-stage">
+            <div id="stroop-word">READY?</div>
+            <div class="stroop-btns" id="stroop-colors" style="display: none;"></div>
+            <button class="btn btn-ink" id="stroop-start">Start 5 Rounds</button>
+          </div>
+          <div class="note-strip" id="stroop-info">Tap the <strong>INK COLOR</strong>, not the word. Tests prefrontal cortex inhibition.</div>
+        </div>
+      </div>
     </section>
 
-    <!-- QUIZ & MATCH -->
-    <div class="two-col">
-      <section id="quiz" class="card reveal">
-        <div class="handwritten">06 · Holiday Quiz</div>
-        <h2 class="section-title">Winter Neuro-Myth Quiz</h2>
-        <div id="quiz-screen">
-          <div class="progress-wrap"><span id="question-count">1 of 5</span><span id="score-live">Score: 0</span></div>
-          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-          <div class="question-text" id="question-text"></div>
-          <div class="options" id="options-container"></div>
-          <div class="explanation" id="explanation-box"></div>
-          <div class="next-wrap"><button class="btn btn-primary" id="next-btn" style="display: none;">Next →</button></div>
+    <!-- 03. On-Site Articles -->
+    <section id="articles" class="scrap tape-top">
+      <div class="sec-head">
+        <span class="sec-num">03 //</span>
+        <h2 class="sec-title">Field Notes &amp; Essays</h2>
+        <span class="sec-note">read right here</span>
+      </div>
+      <div class="article-item">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--red);">ADHD &amp; ENVIRONMENT</span>
+          <h3>The Under-Aroused Mind: Why Noise Helps (Until It Doesn't)</h3>
+          <p>Optimal Arousal, stochastic resonance, predictable vs. chaotic noise, and why deadline panic eventually leads to burnout.</p>
         </div>
-        <div id="results-screen" class="results">
-          <div class="score-circle" id="final-score">0/5</div>
-          <h3 id="result-title" style="font-family: 'Playfair Display', serif; margin-bottom: 0.4rem;"></h3>
-          <div class="cta-row" style="justify-content: center; margin-top: 0.8rem;">
-            <button class="btn btn-terracotta" id="share-score-btn">Copy Score</button>
-            <button class="btn btn-outline" id="restart-btn">Retake</button>
-          </div>
+        <button class="btn btn-blue open-article" data-id="under-aroused">Open Essay</button>
+      </div>
+      <div class="article-item">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--pen);">MEDICAL ETHICS</span>
+          <h3>When Brain Data Meets School Rules</h3>
+          <p>As focus-tracking wearables get cheaper, what does cognitive privacy look like for Filipino students?</p>
         </div>
-      </section>
+        <button class="btn open-article" data-id="brain-data">Open Essay</button>
+      </div>
+    </section>
 
-      <section id="puzzle" class="card reveal">
-        <div class="handwritten">07 · Memory Game</div>
-        <h2 class="section-title">Neuron Match Game</h2>
-        <p class="section-desc">Pair each brain term with what it does.</p>
-        <div class="match-grid" id="match-grid"></div>
-        <div class="match-meta">
-          <span id="match-status">Pairs: 0 / 4 · Moves: 0</span>
-          <button class="btn btn-outline" id="reset-match-btn">Shuffle</button>
-        </div>
-      </section>
-    </div>
-
-    <!-- Mailbag -->
-    <section id="mailbag" class="card subscribe-card tape reveal">
-      <div class="handwritten">08 · Stay Curious</div>
-      <h2 class="section-title">Join the Synapse &amp; Ink Notebook</h2>
-      <p class="section-desc" style="max-width: 540px; margin: 0.4rem auto 1.2rem;">
-        Have a brain myth you want debunked or a Filipino neuroscientist we should feature? DM us on Instagram or subscribe for free on Substack.
+    <!-- 04. Ethics Dilemma -->
+    <section id="ethics" class="scrap tilt-r">
+      <div class="sec-head">
+        <span class="sec-num">04 //</span>
+        <h2 class="sec-title">Neuro-Ethics Dilemma</h2>
+      </div>
+      <p style="font-size: 1.05rem; margin-bottom: 1rem;">
+        <strong>Q:</strong> Should schools be allowed to use affordable EEG headbands to spot students struggling to focus?
       </p>
-      <div class="cta-row" style="justify-content: center;">
-        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">Subscribe on Substack ↗</a>
-        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener" class="btn btn-outline">@synapseandink on IG</a>
+      <div class="btn-row">
+        <button class="btn dilemma-btn" data-choice="allow">Yes (with consent) to help early</button>
+        <button class="btn dilemma-btn" data-choice="ban">No — protect student brain privacy</button>
+      </div>
+      <div class="ethics-res" id="dilemma-result"></div>
+    </section>
+
+    <!-- 05. Games -->
+    <section id="games">
+      <div class="sec-head">
+        <span class="sec-num">05 //</span>
+        <h2 class="sec-title">Back-Page Games</h2>
+        <span class="sec-note">procrastinate productively</span>
+      </div>
+      <div class="grid-2">
+        <div class="scrap" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.5rem;">WINTER NEURO-MYTH QUIZ</div>
+          <div id="quiz-screen">
+            <div class="mono" style="font-size: 0.7rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span id="question-count">1 / 5</span><span id="score-live">SCORE: 0</span>
+            </div>
+            <p id="question-text" style="font-weight: 600; font-size: 0.94rem; margin-bottom: 0.75rem;"></p>
+            <div id="options-container"></div>
+            <div id="explanation-box" class="note-strip" style="display: none; margin-top: 0.6rem;"></div>
+            <div style="margin-top: 0.75rem; text-align: right;">
+              <button class="btn btn-ink" id="next-btn" style="display: none;">Next →</button>
+            </div>
+          </div>
+          <div id="results-screen" style="display: none; text-align: center; padding: 1rem 0;">
+            <div class="serif" id="final-score" style="font-size: 3rem; color: var(--pen);">0/5</div>
+            <p id="result-title" class="mono" style="font-size: 0.8rem; margin-bottom: 0.9rem;"></p>
+            <div class="btn-row" style="justify-content: center;">
+              <button class="btn btn-hi" id="share-score-btn">Copy Score</button>
+              <button class="btn" id="restart-btn">Retake</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scrap" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.5rem;">NEURON MATCH</div>
+          <div class="match-grid" id="match-grid"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="mono" id="match-status" style="font-size: 0.72rem; color: var(--muted);">Pairs: 0/4 · Moves: 0</span>
+            <button class="btn" id="reset-match-btn">Shuffle</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <footer>
-      <p>© 2026 Synapse &amp; Ink · <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener">Instagram</a> · <a href="https://synapseandink.substack.com" target="_blank" rel="noopener">Substack</a></p>
+      <span>© 2026 SYNAPSE &amp; INK // MANILA, PH</span>
+      <span>
+        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener">INSTAGRAM</a> ·
+        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener">SUBSTACK</a>
+      </span>
     </footer>
-  </div>
+  </main>
 
-  <!-- Article Reader Modal -->
-  <div class="modal-backdrop" id="article-modal">
+  <!-- Modal Reader -->
+  <div class="modal" id="article-modal">
     <div class="modal-sheet">
-      <div class="modal-header">
+      <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; border-bottom: 1.5px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem;">
         <div>
-          <div class="article-tag" id="modal-tag"></div>
-          <h2 id="modal-title" style="font-family: 'Playfair Display', serif; font-size: 1.7rem;"></h2>
+          <span class="mono" id="modal-tag" style="font-size: 0.7rem; color: var(--red);"></span>
+          <h2 class="serif" id="modal-title" style="font-size: 1.9rem; line-height: 1.05;"></h2>
         </div>
-        <button class="btn btn-outline" id="close-modal">Close ×</button>
+        <button class="btn" id="close-modal">Close ×</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
-  <button class="top-btn" id="top-btn" title="Back to top">↑</button>
-
   <script>
-    // Loader & Safe Reveal
-    window.addEventListener("load", () => setTimeout(() => document.getElementById("loader").classList.add("done"), 1000));
-    setTimeout(() => document.getElementById("loader").classList.add("done"), 2100);
-    document.body.classList.add("motion-ready");
-    const revObs = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in-view"); }), { threshold: 0.08 });
-    document.querySelectorAll(".reveal").forEach((el) => revObs.observe(el));
-
-    // Scroll Bar & Top Button
-    const scrollBar = document.getElementById("scroll-bar");
-    const topBtn = document.getElementById("top-btn");
-    window.addEventListener("scroll", () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      scrollBar.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : "0%";
-      topBtn.style.display = window.scrollY > 360 ? "block" : "none";
-    });
-    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-    // Brain 3D Tilt
-    const brainTilt = document.getElementById("brain-tilt");
-    brainTilt.addEventListener("mousemove", (e) => {
-      const r = brainTilt.getBoundingClientRect();
-      brainTilt.style.transform = `perspective(700px) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 16}deg) rotateX(${-((e.clientY - r.top) / r.height - 0.5) * 16}deg) scale(1.02)`;
-    });
-    brainTilt.addEventListener("mouseleave", () => brainTilt.style.transform = "perspective(700px) rotate(1.5deg)");
-
     // Dark Mode
     const modeBtn = document.getElementById("mode-btn");
     modeBtn.addEventListener("click", () => {
       document.body.classList.toggle("dark");
-      modeBtn.textContent = document.body.classList.contains("dark") ? "☀ Light" : "☾ Dark";
+      modeBtn.textContent = document.body.classList.contains("dark") ? "DAY" : "NIGHT";
     });
 
-    // Filipino Neuroscientists Spotlight Deck (Placeholders ready for your research!)
+    // Filipino Neuroscientists Spotlight
     const chapters = [
-      { num: "01", tag: "Why Local Matters", title: "Philippine Neuroscience Starts Here", body: "Add your first featured Filipino neurologist, researcher, or UP/PGH pioneer here—their breakthrough, their training, and why their work matters to Filipino patients today." },
-      { num: "02", tag: "Neurology & Care", title: "Closing the Specialist Gap", body: "With limited neurologists serving millions of Filipinos, highlighting local researchers and community clinicians helps inspire the next generation of brain scientists." },
-      { num: "03", tag: "Nominate a Scientist", title: "Know a Pinoy Brain Researcher?", body: "DM @synapseandink to suggest a Filipino neuroscientist, neurosurgeon, or student lab to feature in our upcoming profile series." }
+      { num: "01", tag: "Why Local", title: "Philippine Neuroscience Starts Here", body: "Add your first featured Filipino neurologist, researcher, or UP/PGH pioneer here—their work, training, and why it matters to Filipino patients." },
+      { num: "02", tag: "Specialist Gap", title: "Why Representation Matters", body: "With limited neurologists serving millions of Filipinos, spotlighting local researchers inspires the next wave of brain scientists." },
+      { num: "03", tag: "Nominate", title: "Know a Pinoy Brain Researcher?", body: "DM @synapseandink to suggest a Filipino neuroscientist, neurosurgeon, or student lab to feature next." }
     ];
     let cIndex = 0;
     const pillsWrap = document.getElementById("chapter-pills");
-    const cStage = document.getElementById("chapter-stage");
-    function renderChapter(animate = false) {
-      const apply = () => {
-        const ch = chapters[cIndex];
-        document.getElementById("chapter-num").textContent = ch.num;
-        document.getElementById("chapter-title").textContent = ch.title;
-        document.getElementById("chapter-body").textContent = ch.body;
-        document.getElementById("chapter-counter").textContent = `${cIndex + 1} / ${chapters.length}`;
-        pillsWrap.querySelectorAll(".pill-btn").forEach((p, i) => p.classList.toggle("active", i === cIndex));
-      };
-      if (animate) { cStage.classList.add("switching"); setTimeout(() => { apply(); cStage.classList.remove("switching"); }, 150); }
-      else apply();
+    function renderChapter() {
+      const ch = chapters[cIndex];
+      document.getElementById("chapter-num").textContent = ch.num;
+      document.getElementById("chapter-title").textContent = ch.title;
+      document.getElementById("chapter-body").textContent = ch.body;
+      document.getElementById("chapter-counter").textContent = `${cIndex + 1} / ${chapters.length}`;
+      pillsWrap.querySelectorAll(".pill").forEach((p, i) => p.classList.toggle("active", i === cIndex));
     }
     chapters.forEach((ch, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "pill-btn" + (idx === 0 ? " active" : "");
-      btn.textContent = ch.tag;
-      btn.addEventListener("click", () => { cIndex = idx; renderChapter(true); });
-      pillsWrap.appendChild(btn);
+      const b = document.createElement("button");
+      b.className = "pill" + (idx === 0 ? " active" : "");
+      b.textContent = ch.tag;
+      b.addEventListener("click", () => { cIndex = idx; renderChapter(); });
+      pillsWrap.appendChild(b);
     });
-    document.getElementById("prev-chapter").addEventListener("click", () => { cIndex = (cIndex - 1 + chapters.length) % chapters.length; renderChapter(true); });
-    document.getElementById("next-chapter").addEventListener("click", () => { cIndex = (cIndex + 1) % chapters.length; renderChapter(true); });
+    document.getElementById("prev-chapter").addEventListener("click", () => { cIndex = (cIndex - 1 + chapters.length) % chapters.length; renderChapter(); });
+    document.getElementById("next-chapter").addEventListener("click", () => { cIndex = (cIndex + 1) % chapters.length; renderChapter(); });
     renderChapter();
 
-    // EEG Brainwave Visualizer (Canvas Animation)
+    // EEG Visualizer
     const waveData = {
-      alpha: { freq: 0.035, amp: 24, speed: 0.06, color: "#5c7a67", text: "<strong>Alpha (8–12 Hz):</strong> Relaxed, calm wakefulness—like crocheting or listening to comfort music." },
-      beta:  { freq: 0.085, amp: 16, speed: 0.14, color: "#c26d55", text: "<strong>Beta (13–30 Hz):</strong> Active thinking, problem-solving, and intense focus during a math contest." },
-      theta: { freq: 0.022, amp: 32, speed: 0.04, color: "#d4a359", text: "<strong>Theta (4–8 Hz):</strong> Daydreaming, creativity, light sleep, and memory consolidation." },
-      delta: { freq: 0.012, amp: 42, speed: 0.025, color: "#6b5e55", text: "<strong>Delta (0.5–4 Hz):</strong> Deep restorative sleep—where the brain clears metabolic waste." }
+      alpha: { freq: 0.035, amp: 24, speed: 0.06, text: "<strong>Alpha (8–12 Hz):</strong> Calm wakefulness—like crocheting or listening to one song on repeat." },
+      beta:  { freq: 0.085, amp: 16, speed: 0.14, text: "<strong>Beta (13–30 Hz):</strong> Active thinking, problem-solving, and intense contest focus." },
+      theta: { freq: 0.022, amp: 32, speed: 0.04, text: "<strong>Theta (4–8 Hz):</strong> Daydreaming, creativity, light sleep, and memory wiring." },
+      delta: { freq: 0.012, amp: 42, speed: 0.025, text: "<strong>Delta (0.5–4 Hz):</strong> Deep restorative sleep—clearing metabolic waste." }
     };
     let activeWave = "alpha", phase = 0;
-    const canvas = document.getElementById("eeg-canvas");
-    const ctx = canvas.getContext("2d");
-    document.querySelectorAll("#eeg-pills .pill-btn").forEach((b) => {
+    const canvas = document.getElementById("eeg-canvas"), ctx = canvas.getContext("2d");
+    document.querySelectorAll("#eeg-pills .pill").forEach((b) => {
       b.addEventListener("click", () => {
-        document.querySelectorAll("#eeg-pills .pill-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        activeWave = b.dataset.wave;
+        document.querySelectorAll("#eeg-pills .pill").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); activeWave = b.dataset.wave;
         document.getElementById("eeg-info").innerHTML = waveData[activeWave].text;
       });
     });
@@ -534,86 +485,71 @@
       const w = waveData[activeWave];
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.beginPath();
-      ctx.strokeStyle = w.color;
-      ctx.lineWidth = 3;
+      ctx.strokeStyle = document.body.classList.contains("dark") ? "#60a5fa" : "#1d4ed8";
+      ctx.lineWidth = 2.4;
       for (let x = 0; x < canvas.width; x++) {
-        const y = canvas.height / 2 + Math.sin(x * w.freq + phase) * w.amp + Math.sin(x * w.freq * 2.1 + phase * 1.3) * (w.amp * 0.18);
+        const y = canvas.height / 2 + Math.sin(x * w.freq + phase) * w.amp + Math.sin(x * w.freq * 2.1 + phase * 1.3) * (w.amp * 0.16);
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.stroke();
-      phase += w.speed;
-      requestAnimationFrame(drawEEG);
+      ctx.stroke(); phase += w.speed; requestAnimationFrame(drawEEG);
     }
     drawEEG();
 
-    // Stroop Effect Challenge
+    // Stroop Test
     const stroopPalette = [
-      { name: "SAGE", hex: "#5c7a67" },
-      { name: "CORAL", hex: "#c26d55" },
-      { name: "GOLD", hex: "#b8872c" },
-      { name: "INK", hex: "#2b2420" }
+      { name: "BLUE", hex: "#1d4ed8" },
+      { name: "RED", hex: "#dc2626" },
+      { name: "GREEN", hex: "#15803d" },
+      { name: "BLACK", hex: "#171717" }
     ];
     let sRound = 0, sStart = 0, sTimes = [], sTarget = "";
-    const sWord = document.getElementById("stroop-word");
-    const sColors = document.getElementById("stroop-colors");
-    const sBtn = document.getElementById("stroop-start");
-    const sInfo = document.getElementById("stroop-info");
+    const sWord = document.getElementById("stroop-word"), sColors = document.getElementById("stroop-colors"), sBtn = document.getElementById("stroop-start"), sInfo = document.getElementById("stroop-info");
     stroopPalette.forEach((c) => {
-      const btn = document.createElement("button");
-      btn.className = "color-chip"; btn.textContent = c.name;
-      btn.addEventListener("click", () => {
+      const b = document.createElement("button"); b.className = "btn"; b.textContent = c.name;
+      b.addEventListener("click", () => {
         if (!sRound) return;
         if (c.name === sTarget) {
-          sTimes.push(Math.round(performance.now() - sStart));
-          sRound++;
+          sTimes.push(Math.round(performance.now() - sStart)); sRound++;
           if (sRound > 5) {
             const avg = Math.round(sTimes.reduce((a, b) => a + b, 0) / sTimes.length);
-            sWord.textContent = `${avg} ms`; sWord.style.color = "var(--sage)";
-            sColors.style.display = "none"; sBtn.style.display = "inline-flex"; sBtn.textContent = "Play Again";
-            sInfo.innerHTML = `<strong>Your average: ${avg} ms</strong> per round! Your prefrontal cortex worked to suppress reading the word.`;
-            sRound = 0;
+            sWord.textContent = `${avg} ms`; sWord.style.color = "var(--pen)";
+            sColors.style.display = "none"; sBtn.style.display = "inline-flex"; sBtn.textContent = "Again";
+            sInfo.innerHTML = `Average: <strong>${avg} ms</strong> per round.`; sRound = 0;
           } else nextStroop();
-        } else {
-          sInfo.textContent = `Oops—that was ${c.name}, tap the INK color!`;
-        }
+        } else sInfo.textContent = `Tap the INK color (${sTarget})!`;
       });
-      sColors.appendChild(btn);
+      sColors.appendChild(b);
     });
     function nextStroop() {
-      const word = stroopPalette[Math.floor(Math.random() * stroopPalette.length)];
+      const w = stroopPalette[Math.floor(Math.random() * stroopPalette.length)];
       const ink = stroopPalette[Math.floor(Math.random() * stroopPalette.length)];
-      sWord.textContent = word.name; sWord.style.color = ink.hex; sTarget = ink.name;
-      sStart = performance.now();
+      sWord.textContent = w.name; sWord.style.color = ink.hex; sTarget = ink.name; sStart = performance.now();
     }
-    sBtn.addEventListener("click", () => {
-      sRound = 1; sTimes = []; sBtn.style.display = "none"; sColors.style.display = "flex";
-      sInfo.textContent = "Round 1–5: Tap the INK color, not the word!";
-      nextStroop();
-    });
+    sBtn.addEventListener("click", () => { sRound = 1; sTimes = []; sBtn.style.display = "none"; sColors.style.display = "flex"; sInfo.textContent = "Tap the INK color, not the word!"; nextStroop(); });
 
-    // On-Site Article Reader Modal
+    // Articles (includes your shortened Under-Aroused Mind!)
     const articles = {
       "under-aroused": {
-  tag: "ADHD & Environment",
-  title: "The Under-Aroused Mind: Why Noise Helps (Until It Doesn't)",
-  html: `
-    <p>Everyone has a "just right" level of alertness where they perform best—a principle known as the <strong>Optimal Arousal Model</strong> (and the <strong>Yerkes-Dodson law</strong>, mapped back in 1908). Too little stimulation causes boredom and fog; too much causes overwhelm and shutdown.</p>
-    <p>Psychologist <strong>Sydney Zentall (1975)</strong> argued that what looks like hyperactivity is often a homeostatic mechanism: the body manufacturing extra stimulation for a brain that isn't getting enough sensory input under quiet conditions. Instead of just fidgeting, the brain looks outward for background hum.</p>
-    <p><strong>Why steady noise works:</strong> In 2007, <strong>Göran Söderlund</strong> and colleagues found that background white noise hurt memory performance in neurotypical kids—but actually <em>improved</em> it for kids with ADHD. Under the <strong>Moderate Brain Arousal (MBA) model</strong>, this comes down to <em>stochastic resonance</em>: a gentle, steady signal helps a brain pick up the task it's trying to focus on. Even during a 15-minute wait (<strong>Antrop et al., 2000</strong>), adding a video noticeably reduced hyperactive movement.</p>
-    <p><strong>Predictable vs. chaotic noise:</strong> The difference isn't volume—it's structure. Steady, predictable sounds (white noise, a familiar comfort show) let the brain classify them as "background" and free up attention for the actual task. Chaotic, unpredictable sounds (overlapping conversations, slamming trays, fluorescent buzzing) force a thinner attentional filter to keep re-evaluating every new spike until you're overloaded.</p>
-    <p><strong>When silence triggers panic:</strong> Without helpful stimulation, an under-aroused prefrontal cortex often defaults to its final safety net: <strong>deadline panic</strong>. As Yale neuroscientist <strong>Amy Arnsten</strong> has shown, sudden stress hormones (cortisol and epinephrine) follow the same Yerkes-Dodson curve. That last-minute surge forces sluggish focus networks into gear—getting the task done, but at the steep cost of chronic burnout.</p>
-  `
-},
+        tag: "ADHD & ENVIRONMENT",
+        title: "The Under-Aroused Mind: Why Noise Helps (Until It Doesn't)",
+        html: `
+          <p>Everyone has a "just right" level of alertness where they perform best—a principle known as the <strong>Optimal Arousal Model</strong> (and the <strong>Yerkes-Dodson law</strong>, mapped back in 1908). Too little stimulation causes boredom and fog; too much causes overwhelm and shutdown.</p>
+          <p>Psychologist <strong>Sydney Zentall (1975)</strong> argued that what looks like hyperactivity is often a homeostatic mechanism: the body manufacturing extra stimulation for a brain that isn't getting enough sensory input under quiet conditions. Instead of just fidgeting, the brain looks outward for background hum.</p>
+          <p><strong>Why steady noise works:</strong> In 2007, <strong>Göran Söderlund</strong> and colleagues found that background white noise hurt memory performance in neurotypical kids—but actually <em>improved</em> it for kids with ADHD. Under the <strong>Moderate Brain Arousal (MBA) model</strong>, this comes down to <em>stochastic resonance</em>: a gentle, steady signal helps a brain pick up the task it's trying to focus on. Even during a 15-minute wait (<strong>Antrop et al., 2000</strong>), adding a video noticeably reduced hyperactive movement.</p>
+          <p><strong>Predictable vs. chaotic noise:</strong> The difference isn't volume—it's structure. Steady, predictable sounds (white noise, a familiar comfort show) let the brain classify them as "background" and free up attention for the actual task. Chaotic, unpredictable sounds (overlapping conversations, slamming trays, fluorescent buzzing) force a thinner attentional filter to keep re-evaluating every new spike until you're overloaded.</p>
+          <p><strong>When silence triggers panic:</strong> Without helpful stimulation, an under-aroused prefrontal cortex often defaults to its final safety net: <strong>deadline panic</strong>. As Yale neuroscientist <strong>Amy Arnsten</strong> has shown, sudden stress hormones (cortisol and epinephrine) follow the same Yerkes-Dodson curve. That last-minute surge forces sluggish focus networks into gear—getting the task done, but at the steep cost of chronic burnout.</p>
+        `
+      },
       "brain-data": {
-        tag: "Medical Ethics",
+        tag: "MEDICAL ETHICS",
         title: "When Brain Data Meets School Rules",
-        html: "<p>Neurotechnology is getting cheaper every year. Headbands that read basic EEG waves are no longer locked inside hospital labs—they are being marketed to classrooms and study apps.</p><p>In bioethics, two core principles collide here: <strong>Beneficence</strong> (helping students who struggle quietly get support earlier) and <strong>Autonomy</strong> (your right to keep your own mental state private). Even with a parent's signature, can a 14-year-old truly say no if an entire class is asked to wear a sensor?</p>"
+        html: `<p>Neurotechnology is getting cheaper every year. Headbands that read basic EEG waves are no longer locked inside hospital labs—they're being marketed to classrooms and study apps.</p><p>In bioethics, two principles collide: <strong>Beneficence</strong> (helping struggling students get support earlier) and <strong>Autonomy</strong> (your right to keep your mental state private). Even with a parent's signature, can a student truly say no if an entire class is asked to wear a sensor?</p>`
       }
     };
     const modal = document.getElementById("article-modal");
-    document.querySelectorAll(".open-article").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const a = articles[btn.dataset.id];
+    document.querySelectorAll(".open-article").forEach((b) => {
+      b.addEventListener("click", () => {
+        const a = articles[b.dataset.id];
         document.getElementById("modal-tag").textContent = a.tag;
         document.getElementById("modal-title").textContent = a.title;
         document.getElementById("modal-body").innerHTML = a.html;
@@ -623,95 +559,88 @@
     document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
 
-    // Ethics Dilemma
-    document.querySelectorAll(".dilemma-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const res = document.getElementById("dilemma-result");
-        res.style.display = "block";
-        res.innerHTML = btn.dataset.choice === "allow"
-          ? "<strong>You leaned toward Beneficence.</strong> Supporters argue early detection helps underserved students get support sooner—as long as raw brainwave data stays strictly encrypted and private."
-          : "<strong>You leaned toward Autonomy &amp; Cognitive Privacy.</strong> Critics warn that tracking student focus can turn normal daydreaming into something punished or over-monitored.";
+    // Ethics
+    document.querySelectorAll(".dilemma-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const r = document.getElementById("dilemma-result"); r.style.display = "block";
+        r.innerHTML = b.dataset.choice === "allow"
+          ? "<strong>You leaned Beneficence:</strong> Early detection can help underserved learners—if raw data stays strictly encrypted."
+          : "<strong>You leaned Autonomy &amp; Privacy:</strong> Tracking focus risks turning normal daydreaming into something punished.";
       });
     });
 
     // Quiz
     const questions = [
-      { q: "MYTH OR FACT: Noche Buena sweets cause a 'sugar rush' that triggers hyperactivity.", options: ["Fact", "Myth — double-blind studies show no direct link."], answer: 1, explanation: "<strong>Myth!</strong> Party excitement and late nights usually explain the energy spike." },
-      { q: "Why does Christmas break feel exhausting even with zero homework?", options: ["Your brain shuts down in December.", "Losing school structure taxes executive function."], answer: 1, explanation: "<strong>Yes!</strong> Routines act like external scaffolding for the prefrontal cortex." },
-      { q: "MYTH OR FACT: Giving a thoughtful gift activates reward pathways.", options: ["Fact — triggers dopamine & oxytocin.", "Myth — only receiving does."], answer: 0, explanation: "<strong>Fact!</strong> Generosity lights up the mesolimbic reward system." },
-      { q: "How does skipping sleep affect the ADHD brain?", options: ["Boosts focus with adrenaline.", "Weakens prefrontal cortex control."], answer: 1, explanation: "<strong>Spot on!</strong> Sleep loss hits planning and impulse control first." },
-      { q: "MYTH OR FACT: Replaying one comfort song can calm an overstimulated brain.", options: ["Fact — predictability lowers cognitive load.", "Myth — repetition always fatigues."], answer: 0, explanation: "<strong>Fact!</strong> Familiar tracks let your brain rest from predicting what comes next." }
+      { q: "Noche Buena sweets cause a 'sugar rush' that triggers hyperactivity.", options: ["Fact", "Myth — studies show no direct link."], answer: 1, explanation: "Myth! Party excitement and late nights usually explain the spike." },
+      { q: "Why does Christmas break feel tiring with zero homework?", options: ["Your brain shuts down.", "Losing school structure taxes executive function."], answer: 1, explanation: "Yes! Routines act like external scaffolding for the prefrontal cortex." },
+      { q: "Giving a thoughtful gift activates reward pathways.", options: ["Fact — triggers dopamine & oxytocin.", "Myth — only receiving does."], answer: 0, explanation: "Fact! Generosity lights up the mesolimbic reward pathway." },
+      { q: "Skipping sleep affects the ADHD brain by...", options: ["Boosting focus via adrenaline.", "Weakening prefrontal cortex control."], answer: 1, explanation: "Spot on! Sleep loss hits planning and impulse control first." },
+      { q: "Replaying one comfort song can calm an overstimulated brain.", options: ["Fact — predictability lowers cognitive load.", "Myth — repetition always fatigues."], answer: 0, explanation: "Fact! Familiar tracks let your brain stop predicting what comes next." }
     ];
     let qIndex = 0, qScore = 0;
     const qNextBtn = document.getElementById("next-btn");
-    function renderQuestion() {
+    function renderQ() {
       const item = questions[qIndex];
-      document.getElementById("question-count").textContent = `${qIndex + 1} of ${questions.length}`;
-      document.getElementById("score-live").textContent = `Score: ${qScore}`;
-      document.getElementById("progress-fill").style.width = `${(qIndex / questions.length) * 100}%`;
+      document.getElementById("question-count").textContent = `${qIndex + 1} / ${questions.length}`;
+      document.getElementById("score-live").textContent = `SCORE: ${qScore}`;
       document.getElementById("question-text").textContent = item.q;
-      const opts = document.getElementById("options-container"); opts.innerHTML = "";
+      const oc = document.getElementById("options-container"); oc.innerHTML = "";
       document.getElementById("explanation-box").style.display = "none"; qNextBtn.style.display = "none";
-      item.options.forEach((opt, idx) => {
-        const b = document.createElement("button"); b.className = "option-btn"; b.textContent = opt;
+      item.options.forEach((opt, i) => {
+        const b = document.createElement("button"); b.className = "opt-btn"; b.textContent = opt;
         b.addEventListener("click", () => {
-          const all = opts.querySelectorAll(".option-btn"); all.forEach((el) => el.disabled = true);
-          if (idx === item.answer) { b.classList.add("correct"); qScore++; document.getElementById("score-live").textContent = `Score: ${qScore}`; }
+          const all = oc.querySelectorAll(".opt-btn"); all.forEach((el) => el.disabled = true);
+          if (i === item.answer) { b.classList.add("correct"); qScore++; document.getElementById("score-live").textContent = `SCORE: ${qScore}`; }
           else { b.classList.add("wrong"); all[item.answer].classList.add("correct"); }
-          const exp = document.getElementById("explanation-box"); exp.innerHTML = item.explanation; exp.style.display = "block";
-          qNextBtn.textContent = qIndex === questions.length - 1 ? "Score →" : "Next →"; qNextBtn.style.display = "inline-flex";
+          const e = document.getElementById("explanation-box"); e.textContent = item.explanation; e.style.display = "block";
+          qNextBtn.textContent = qIndex === 4 ? "Score →" : "Next →"; qNextBtn.style.display = "inline-flex";
         });
-        opts.appendChild(b);
+        oc.appendChild(b);
       });
     }
     qNextBtn.addEventListener("click", () => {
-      qIndex++; if (qIndex < questions.length) renderQuestion();
+      qIndex++; if (qIndex < 5) renderQ();
       else {
         document.getElementById("quiz-screen").style.display = "none";
         document.getElementById("results-screen").style.display = "block";
-        document.getElementById("final-score").textContent = `${qScore}/${questions.length}`;
-        document.getElementById("result-title").textContent = qScore === 5 ? "Neuroscientist!" : qScore >= 3 ? "Sharp Cortex!" : "Myth-Busted!";
+        document.getElementById("final-score").textContent = `${qScore}/5`;
+        document.getElementById("result-title").textContent = qScore === 5 ? "NEUROSCIENTIST!" : qScore >= 3 ? "SHARP CORTEX" : "MYTH-BUSTED";
       }
     });
     document.getElementById("share-score-btn").addEventListener("click", () => {
       navigator.clipboard?.writeText(`I scored ${qScore}/5 on the Synapse & Ink Winter Neuro-Myth Quiz! @synapseandink`);
-      const b = document.getElementById("share-score-btn"); b.textContent = "Copied! ✓"; setTimeout(() => b.textContent = "Copy Score", 2000);
+      const b = document.getElementById("share-score-btn"); b.textContent = "COPIED ✓"; setTimeout(() => b.textContent = "Copy Score", 1800);
     });
-    document.getElementById("restart-btn").addEventListener("click", () => { qIndex = 0; qScore = 0; document.getElementById("results-screen").style.display = "none"; document.getElementById("quiz-screen").style.display = "block"; renderQuestion(); });
-    renderQuestion();
+    document.getElementById("restart-btn").addEventListener("click", () => { qIndex = 0; qScore = 0; document.getElementById("results-screen").style.display = "none"; document.getElementById("quiz-screen").style.display = "block"; renderQ(); });
+    renderQ();
 
     // Match Game
     const pairs = [
-      { id: 1, label: "Dopamine" }, { id: 1, label: "Motivation & Reward" },
-      { id: 2, label: "Prefrontal Cortex" }, { id: 2, label: "Focus & Planning" },
-      { id: 3, label: "Amygdala" }, { id: 3, label: "Threat & Emotion" },
+      { id: 1, label: "Dopamine" }, { id: 1, label: "Motivation" },
+      { id: 2, label: "PFC" }, { id: 2, label: "Focus" },
+      { id: 3, label: "Amygdala" }, { id: 3, label: "Threat" },
       { id: 4, label: "Hippocampus" }, { id: 4, label: "Memory" }
     ];
-    let flipped = [], matchedCount = 0, moves = 0, lockBoard = false;
-    function initMatchGame() {
-      const grid = document.getElementById("match-grid"), status = document.getElementById("match-status");
-      grid.innerHTML = ""; flipped = []; matchedCount = 0; moves = 0; lockBoard = false;
-      status.textContent = "Pairs: 0 / 4 · Moves: 0";
+    let flipped = [], matched = 0, moves = 0, lock = false;
+    function initMatch() {
+      const g = document.getElementById("match-grid"), s = document.getElementById("match-status");
+      g.innerHTML = ""; flipped = []; matched = 0; moves = 0; lock = false; s.textContent = "Pairs: 0/4 · Moves: 0";
       [...pairs].sort(() => Math.random() - 0.5).forEach((item) => {
-        const card = document.createElement("button"); card.className = "match-card"; card.dataset.id = item.id; card.textContent = "?";
-        card.addEventListener("click", () => {
-          if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
-          card.classList.add("flipped"); card.textContent = item.label; flipped.push(card);
+        const c = document.createElement("button"); c.className = "match-card"; c.dataset.id = item.id; c.textContent = "?";
+        c.addEventListener("click", () => {
+          if (lock || c.classList.contains("flipped") || c.classList.contains("matched")) return;
+          c.classList.add("flipped"); c.textContent = item.label; flipped.push(c);
           if (flipped.length === 2) {
-            moves++; lockBoard = true; const [a, b] = flipped;
-            if (a.dataset.id === b.dataset.id) {
-              a.classList.add("matched"); b.classList.add("matched"); matchedCount++; flipped = []; lockBoard = false;
-              status.textContent = matchedCount === 4 ? `Done in ${moves} moves! ✦` : `Pairs: ${matchedCount} / 4 · Moves: ${moves}`;
-            } else {
-              setTimeout(() => { a.classList.remove("flipped"); b.classList.remove("flipped"); a.textContent = "?"; b.textContent = "?"; flipped = []; lockBoard = false; status.textContent = `Pairs: ${matchedCount} / 4 · Moves: ${moves}`; }, 700);
-            }
+            moves++; lock = true; const [a, b] = flipped;
+            if (a.dataset.id === b.dataset.id) { a.classList.add("matched"); b.classList.add("matched"); matched++; flipped = []; lock = false; s.textContent = matched === 4 ? `DONE IN ${moves} MOVES!` : `Pairs: ${matched}/4 · Moves: ${moves}`; }
+            else { setTimeout(() => { a.classList.remove("flipped"); b.classList.remove("flipped"); a.textContent = "?"; b.textContent = "?"; flipped = []; lock = false; s.textContent = `Pairs: ${matched}/4 · Moves: ${moves}`; }, 650); }
           }
         });
-        grid.appendChild(card);
+        g.appendChild(c);
       });
     }
-    document.getElementById("reset-match-btn").addEventListener("click", initMatchGame);
-    initMatchGame();
+    document.getElementById("reset-match-btn").addEventListener("click", initMatch);
+    initMatch();
   </script>
 </body>
 </html>
