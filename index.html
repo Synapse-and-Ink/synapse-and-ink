@@ -101,9 +101,9 @@
       content: ""; position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-2deg);
       width: 96px; height: 22px; background: var(--tape); border: 1px solid rgba(0,0,0,0.08);
     }
-    .tilt-l { transform: rotate(-0.8deg); }
-    .tilt-r { transform: rotate(0.9deg); }
-    .tilt-l:hover, .tilt-r:hover { transform: rotate(0deg); transition: transform 0.2s ease; }
+    .tilt-l { transform: rotate(-0.8deg); transition: transform 0.2s ease; }
+    .tilt-r { transform: rotate(0.9deg); transition: transform 0.2s ease; }
+    .tilt-l:hover, .tilt-r:hover { transform: rotate(0deg); }
 
     .stamp {
       display: inline-block; font-family: "Space Mono", monospace; font-size: 0.7rem;
@@ -124,16 +124,15 @@
     .hero-lead { font-size: 1rem; max-width: 500px; margin-bottom: 1.3rem; }
     .meta-row { font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 
-   .polaroid {
-  background: #fff; color: #171717; border: 1.5px solid #171717;
-  padding: 0.8rem 0.8rem 1.8rem; transform: rotate(2.4deg);
-  box-shadow: 4px 4px 0 var(--border); text-align: center; position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.polaroid:hover {
-  transform: rotate(0deg) translate(-2px, -2px);
-  box-shadow: 6px 6px 0 var(--border);
-}
+    .polaroid {
+      background: #fff; color: #171717; border: 1.5px solid #171717;
+      padding: 0.8rem 0.8rem 1.8rem; transform: rotate(2.4deg);
+      box-shadow: 4px 4px 0 var(--border); text-align: center; position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--border);
     }
     .polaroid-img {
       background: #f3f0e8; border: 1px dashed #999; aspect-ratio: 4 / 3;
@@ -229,6 +228,7 @@
   <nav class="topstrip">
     <a href="#top" style="font-weight: 700;">SYNAPSE &amp; INK // ZINE</a>
     <div class="nav-links">
+      <a href="#about">00.ABOUT</a>
       <a href="#spotlight">01.PH</a>
       <a href="#lab">02.LAB</a>
       <a href="#articles">03.READ</a>
@@ -267,21 +267,47 @@
         </div>
       </div>
 
-      <!-- Swap the placeholder div below with <img src="your-sketch.png" style="width:100%;"> once you scan a real doodle! -->
       <div class="polaroid">
-       <div class="polaroid-img" style="background: transparent; border: none; padding: 0;">
-  <img src="brain.jpg" alt="Smiling hand-drawn brain doodle" style="width: 100%; display: block; mix-blend-mode: multiply;" />
-</div>
+        <div class="polaroid-img" style="background: transparent; border: none; padding: 0;">
+          <img src="brain.jpg" alt="Smiling hand-drawn brain doodle" style="width: 100%; display: block; mix-blend-mode: multiply;" />
+        </div>
         <div class="polaroid-cap">fig. 01 — just a little guy thinking</div>
       </div>
     </header>
+
+    <!-- 00. About / Mission / Vision -->
+    <section id="about" class="scrap tape-top tilt-r">
+      <div class="sec-head">
+        <span class="sec-num">00 //</span>
+        <h2 class="sec-title">About &amp; Mission</h2>
+        <span class="sec-note">what we're inking</span>
+      </div>
+      <div class="grid-2" style="gap: 1.4rem;">
+        <div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.35rem;">ABOUT // EST. 2026</div>
+          <p style="font-size: 0.94rem;">
+            <strong>Synapse &amp; Ink</strong> explores the intersections of neural structures and chemical reactions to show how they shape everything you feel, think, and do. We translate raw data, neurotransmitters, and receptor kinetics into human stories—bridging the gap between rigid lab science and your daily feed.
+          </p>
+        </div>
+        <div style="display: grid; gap: 0.9rem;">
+          <div style="border-left: 3px solid var(--red); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.7rem; color: var(--red); margin-bottom: 0.15rem;">MISSION</div>
+            <p style="font-size: 0.9rem; color: var(--muted);">To make neuroscience, pharmacology, and the molecular secrets of behavior approachable for anyone who wants more than surface-level science.</p>
+          </div>
+          <div style="border-left: 3px solid var(--pen); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.7rem; color: var(--pen); margin-bottom: 0.15rem;">VISION</div>
+            <p style="font-size: 0.9rem; color: var(--muted);">An inclusive community where we decode the chemistry of the mind together—and stop punishing brains for surviving their own chemistry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 01. Filipino Neuroscientists Spotlight -->
     <section id="spotlight" class="scrap tape-top tilt-l">
       <div class="sec-head">
         <span class="sec-num">01 //</span>
         <h2 class="sec-title">Neuroscientists in the Philippines</h2>
-        <span class="sec-note">← next series!</span>
+        <span class="sec-note">← new series!</span>
       </div>
       <div class="pills" id="chapter-pills"></div>
       <div class="spotlight-body">
@@ -352,6 +378,22 @@
           <p>As focus-tracking wearables get cheaper, what does cognitive privacy look like for Filipino students?</p>
         </div>
         <button class="btn open-article" data-id="brain-data">Open Essay</button>
+      </div>
+      <div class="article-item">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--pen);">FILIPINO NEUROSCIENCE // PROFILE 01</span>
+          <h3>Dr. Raymond L. Rosales: Mapping Movement &amp; Muscle</h3>
+          <p>How a UST neurologist and PhD neuroscientist helped lead global research on XDP, Parkinson's, and botulinum neurotoxin therapy.</p>
+        </div>
+        <button class="btn btn-blue open-article" data-id="ph-rosales">Open Essay</button>
+      </div>
+      <div class="article-item">
+        <div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--red);">FILIPINO NEUROSCIENCE // PROFILE 02</span>
+          <h3>Dr. Rohani Cena-Navarro: Rethinking Addiction from the Lab Bench</h3>
+          <p>Inside UP Manila's Behavioral Neuroscience Lab—where a 2026 NAST Outstanding Young Scientist is studying solvent addiction.</p>
+        </div>
+        <button class="btn open-article" data-id="ph-navarro">Open Essay</button>
       </div>
     </section>
 
@@ -446,9 +488,24 @@
 
     // Filipino Neuroscientists Spotlight
     const chapters = [
-      { num: "01", tag: "Why Local", title: "Philippine Neuroscience Starts Here", body: "Add your first featured Filipino neurologist, researcher, or UP/PGH pioneer here—their work, training, and why it matters to Filipino patients." },
-      { num: "02", tag: "Specialist Gap", title: "Why Representation Matters", body: "With limited neurologists serving millions of Filipinos, spotlighting local researchers inspires the next wave of brain scientists." },
-      { num: "03", tag: "Nominate", title: "Know a Pinoy Brain Researcher?", body: "DM @synapseandink to suggest a Filipino neuroscientist, neurosurgeon, or student lab to feature next." }
+      {
+        num: "01",
+        tag: "Dr. Rosales",
+        title: "Dr. Raymond L. Rosales, MD, PhD — Movement & Muscle",
+        body: "Head of the Neuroscience Institute at UST and clinical specialist at St. Luke's, Dr. Rosales earned his PhD in Neuroscience in Japan and leads global research on Parkinson's, X-linked dystonia-parkinsonism (XDP), and botulinum neurotoxin therapy."
+      },
+      {
+        num: "02",
+        tag: "Dr. Cena-Navarro",
+        title: "Dr. Rohani Cena-Navarro, DVM, MSc — Addiction & Models",
+        body: "Based at the Behavioral Neuroscience Laboratory at UP Manila-NIH, Dr. Cena-Navarro was named a NAST 2026 Outstanding Young Scientist for developing animal models of mental health disorders and investigating treatments for solvent addiction."
+      },
+      {
+        num: "03",
+        tag: "Nominate",
+        title: "Know Another Pinoy Brain Researcher?",
+        body: "DM @synapseandink to suggest a Filipino neuroscientist, neurosurgeon, or student lab to feature next in our spotlight series."
+      }
     ];
     let cIndex = 0;
     const pillsWrap = document.getElementById("chapter-pills");
@@ -533,7 +590,7 @@
     }
     sBtn.addEventListener("click", () => { sRound = 1; sTimes = []; sBtn.style.display = "none"; sColors.style.display = "flex"; sInfo.textContent = "Tap the INK color, not the word!"; nextStroop(); });
 
-    // Articles (includes your shortened Under-Aroused Mind!)
+    // Articles
     const articles = {
       "under-aroused": {
         tag: "ADHD & ENVIRONMENT",
@@ -550,6 +607,26 @@
         tag: "MEDICAL ETHICS",
         title: "When Brain Data Meets School Rules",
         html: `<p>Neurotechnology is getting cheaper every year. Headbands that read basic EEG waves are no longer locked inside hospital labs—they're being marketed to classrooms and study apps.</p><p>In bioethics, two principles collide: <strong>Beneficence</strong> (helping struggling students get support earlier) and <strong>Autonomy</strong> (your right to keep your mental state private). Even with a parent's signature, can a student truly say no if an entire class is asked to wear a sensor?</p>`
+      },
+      "ph-rosales": {
+        tag: "FILIPINO NEUROSCIENCE // PROFILE 01",
+        title: "Dr. Raymond L. Rosales: Mapping Movement & Muscle",
+        html: `
+          <p>When students picture a neuroscientist, they usually picture someone in a faraway lab. In Manila, <strong>Dr. Raymond L. Rosales, MD, PhD</strong> has spent decades bridging the gap between the lab bench and the clinic—helping define how the Philippines diagnoses and treats movement and neuromuscular disorders.</p>
+          <p><strong>The background:</strong> Dr. Rosales earned his medical degree from the <strong>University of Santo Tomas (UST)</strong> before completing his PhD in Neuroscience at Kagoshima University Graduate School of Medicine in Japan. He went on to serve as Head of the Neuroscience Institute (Department of Neurology and Psychiatry) and Full Professor at UST, clinical staff at St. Luke's Medical Center in Quezon City, and a former President of both the Philippine Neurological Association and the Movement Disorders Society of the Philippines.</p>
+          <p><strong>What he studies:</strong> Much of his work focuses on how the brain and muscles talk to each other—including <strong>botulinum neurotoxin (BoNT)</strong> as a treatment for dystonia and spasticity, Parkinson's disease, and <strong>X-linked dystonia-parkinsonism (XDP)</strong>, a rare neurodegenerative movement disorder uniquely linked to the Philippines.</p>
+          <p><strong>Why it matters here:</strong> In 2016, he received the <em>Philippines Promising Star Award</em> for neurology and behavioral science, and in 2017 he was named to the <em>Asian Scientist 100</em> list. Beyond publishing over a hundred papers, he has been vocal about training more sub-specialists locally so Filipino patients can get expert care close to home.</p>
+        `
+      },
+      "ph-navarro": {
+        tag: "FILIPINO NEUROSCIENCE // PROFILE 02",
+        title: "Dr. Rohani Cena-Navarro: Rethinking Addiction from the Lab Bench",
+        html: `
+          <p>Neuroscience isn't only done by MDs inside hospitals—sometimes it starts with veterinary medicine, molecular biology, and a passion for understanding behavior from the ground up. That's the path of <strong>Dr. Rohani Cena-Navarro, DVM, MSc</strong> at the <strong>University of the Philippines Manila – National Institutes of Health (UP-NIH)</strong>.</p>
+          <p><strong>The recognition:</strong> In 2026, Dr. Cena-Navarro was named one of the <strong>National Academy of Science and Technology (NAST) Outstanding Young Scientists</strong> for her work in the Behavioral Neuroscience Laboratory at UP Manila.</p>
+          <p><strong>What she studies:</strong> Her team builds <strong>animal models of mental health and addiction disorders</strong>—work supported by the Department of Science and Technology (DOST-PCHRD) Brain and Mental Health Program. In late 2026, her research published in the journal <em>Neuropharmacology</em> explored whether an over-the-counter drug could help treat <strong>solvent addiction</strong>, a pressing public health issue that rarely gets the global research spotlight it deserves.</p>
+          <p><strong>Why it matters here:</strong> By representing the Philippines on global stages like the Society for Neuroscience (SfN) conference while tackling local mental health challenges, Dr. Cena-Navarro shows Pinoy students that you can do world-class, socially relevant neuropharmacology right here at home.</p>
+        `
       }
     };
     const modal = document.getElementById("article-modal");
