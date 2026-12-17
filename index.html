@@ -48,18 +48,6 @@
       margin: 0 auto;
     }
 
-    /* Scroll reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-
     /* Washi tape accent */
     .tape {
       position: relative;
@@ -397,8 +385,395 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Subscribe Footer Banner */
+    .subscribe-card {
+      text-align: center;
+      background: #f4ebe0;
+      border: 1.5px dashed var(--terracotta);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--sage);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="tape">
+      <div class="handwritten">✦ Filipino-led sci-comm notebook ✦</div>
+      <h1>Synapse <em>&amp;</em> Ink</h1>
+      <p class="subtitle">
+        Translating neuroscience, clinical pharmacology, and brain myths into cozy, honest stories about the neurodivergent mind.
+      </p>
+      <div class="cta-row">
+        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
+          Read on Substack ↗
+        </a>
+        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener" class="btn btn-outline">
+          @synapseandink on IG
+        </a>
+        <a href="#quiz" class="btn btn-terracotta">
+          Play the Quiz ↓
+        </a>
+      </div>
+    </header>
+
+    <!-- Mission & Vision Tabs -->
+    <section class="notebook-card tape">
+      <div class="handwritten">01 · Open the cover</div>
+      <h2 class="section-title">Why Synapse &amp; Ink Exists</h2>
+      <p class="section-desc">Tap a notebook tab below to flip between our mission, vision, and story.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="mission">Mission</button>
+        <button class="tab-btn" data-tab="vision">Vision</button>
+        <button class="tab-btn" data-tab="about">About the Journal</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-mission">
+        <p>
+          To make peer-reviewed neuroscience and neuropharmacology approachable, stigma-free, and genuinely interesting—especially for Filipino teens and anyone trying to understand their own brain.
+        </p>
+      </div>
+      <div class="tab-panel" id="tab-vision">
+        <p>
+          A space where curiosity beats misinformation: where students can read sharp science writing, explore medical ethics, and play with interactive tools without feeling like they’re memorizing a textbook.
+        </p>
+      </div>
+      <div class="tab-panel" id="tab-about">
+        <p>
+          Born out of a desire to understand ADHD and executive function from the inside out. Instagram is our trailer; Substack is where the full essays live.
+        </p>
+      </div>
+    </section>
+
+    <!-- Winter Neuro-Myth Quiz -->
+    <section id="quiz" class="notebook-card">
+      <div class="handwritten">02 · Holiday edition</div>
+      <h2 class="section-title">Winter Neuro-Myth Quiz</h2>
+      <p class="section-desc">Five quick myths about holiday stress, Noche Buena sweets, Simbang Gabi sleep, and the ADHD brain.</p>
+
+      <div id="quiz-screen">
+        <div class="progress-wrap">
+          <span id="question-count">Question 1 of 5</span>
+          <span id="score-live">Score: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options-container"></div>
+        <div class="explanation" id="explanation-box"></div>
+
+        <div class="next-wrap">
+          <button class="btn btn-primary" id="next-btn" style="display: none;">Next Question →</button>
+        </div>
+      </div>
+
+      <div id="results-screen" class="results">
+        <div class="score-circle" id="final-score">0/5</div>
+        <h3 id="result-title" style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.4rem;"></h3>
+        <p id="result-message" style="color: var(--muted); margin-bottom: 1.2rem;"></p>
+        <div class="cta-row">
+          <button class="btn btn-outline" id="restart-btn">Retake Quiz</button>
+          <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
+            Read the Deep Dives →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mini Puzzle Game -->
+    <section class="notebook-card tape">
+      <div class="handwritten">03 · Brain puzzle break</div>
+      <h2 class="section-title">Neuron Match Game</h2>
+      <p class="section-desc">Tap two cards to pair each neuroscience term with what it actually does.</p>
+
+      <div class="match-grid" id="match-grid"></div>
+
+      <div class="match-meta">
+        <span id="match-status">Pairs found: 0 / 4 · Moves: 0</span>
+        <button class="btn btn-outline" id="reset-match-btn">Shuffle Puzzle</button>
+      </div>
+    </section>
+
+    <!-- Interactive Fact Drawer -->
+    <section class="notebook-card">
+      <div class="handwritten">04 · Quick margin note</div>
+      <h2 class="section-title">Pull a Random Brain Fact</h2>
+      <p class="section-desc">Need a one-sentence dopamine hit? Press the stamp below.</p>
+      <div class="fact-box" id="fact-box">
+        Tap the button to reveal a margin note from the notebook.
+      </div>
+      <button class="btn btn-terracotta" id="fact-btn">Draw a Brain Fact ✦</button>
+    </section>
+
+    <!-- Subscribe CTA -->
+    <section class="notebook-card subscribe-card">
+      <div class="handwritten">psst… don’t stop at the trailer</div>
+      <h2 class="section-title">Read the Full Essays on Substack</h2>
+      <p class="section-desc" style="max-width: 520px; margin: 0.4rem auto 1.3rem;">
+        Instagram gives you the quick preview. Subscribe for free on Substack to get the full breakdowns on ADHD, dopamine, and brain chemistry straight to your inbox.
+      </p>
+      <a href="https://synapseandink.substack.com" target="_blank" rel="noopener" class="btn btn-primary">
+        Subscribe to Synapse &amp; Ink (Free) ↗
+      </a>
+    </section>
+
+    <footer>
+      <p>
+        © 2026 Synapse &amp; Ink ·
+        <a href="https://www.instagram.com/synapseandink" target="_blank" rel="noopener">Instagram</a> ·
+        <a href="https://synapseandink.substack.com" target="_blank" rel="noopener">Substack</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Mission / Vision tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // 2. Winter Neuro-Myth Quiz
+    const questions = [
+      {
+        q: "MYTH OR FACT: Noche Buena sweets cause a 'sugar rush' that makes kids and ADHD brains hyperactive.",
+        options: [
+          "Fact — sugar floods the brain with instant dopamine.",
+          "Myth — double-blind studies show sugar doesn't cause hyperactivity."
+        ],
+        answer: 1,
+        explanation:
+          "<strong>Myth!</strong> Multiple double-blind studies found no direct link between sugar intake and hyperactivity. The 'rush' usually comes from the party environment, late bedtimes, and expectation."
+      },
+      {
+        q: "Why can Christmas break feel exhausting even when you have zero homework?",
+        options: [
+          "Your brain automatically loses energy reserves in December.",
+          "Losing school structure + holiday overstimulation taxes executive function."
+        ],
+        answer: 1,
+        explanation:
+          "<strong>Yes!</strong> School routines act like external scaffolding. Without them—plus loud reunions and late Simbang Gabi nights—your prefrontal cortex works overtime to stay regulated."
+      },
+      {
+        q: "MYTH OR FACT: Giving a thoughtful gift activates brain reward pathways similar to receiving one.",
+        options: [
+          "Fact — generosity triggers dopamine, serotonin, and oxytocin.",
+          "Myth — only receiving gifts activates reward circuitry."
+        ],
+        answer: 0,
+        explanation:
+          "<strong>Fact!</strong> Brain scans show altruistic acts trigger the mesolimbic reward pathway—often creating a longer-lasting 'warm glow' than buying something for yourself."
+      },
+      {
+        q: "How does skipping sleep for Simbang Gabi or holiday scrolling affect the ADHD brain?",
+        options: [
+          "It boosts focus through mild adrenaline.",
+          "It weakens prefrontal cortex control, making focus and regulation harder."
+        ],
+        answer: 1,
+        explanation:
+          "<strong>Spot on!</strong> Sleep loss hits the prefrontal cortex first—the exact area already working harder for attention, planning, and impulse control."
+      },
+      {
+        q: "MYTH OR FACT: Replaying the same Christmas song on loop can calm an overstimulated brain.",
+        options: [
+          "Fact — predictability lowers cognitive load.",
+          "Myth — repetition always increases brain fatigue."
+        ],
+        answer: 0,
+        explanation:
+          "<strong>Fact!</strong> Familiar tracks let your brain rest from predicting what comes next—which is why many people replay comfort songs during noisy seasons."
+      }
+    ];
+
+    let qIndex = 0;
+    let qScore = 0;
+
+    const qCountEl = document.getElementById("question-count");
+    const qLiveEl = document.getElementById("score-live");
+    const qFillEl = document.getElementById("progress-fill");
+    const qTextEl = document.getElementById("question-text");
+    const qOptsEl = document.getElementById("options-container");
+    const qExpEl = document.getElementById("explanation-box");
+    const qNextBtn = document.getElementById("next-btn");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    function renderQuestion() {
+      const item = questions[qIndex];
+      qCountEl.textContent = `Question ${qIndex + 1} of ${questions.length}`;
+      qLiveEl.textContent = `Score: ${qScore}`;
+      qFillEl.style.width = `${(qIndex / questions.length) * 100}%`;
+      qTextEl.textContent = item.q;
+      qOptsEl.innerHTML = "";
+      qExpEl.style.display = "none";
+      qNextBtn.style.display = "none";
+
+      item.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "option-btn";
+        b.textContent = opt;
+        b.addEventListener("click", () => {
+          const all = qOptsEl.querySelectorAll(".option-btn");
+          all.forEach((el) => (el.disabled = true));
+          if (idx === item.answer) {
+            b.classList.add("correct");
+            qScore++;
+            qLiveEl.textContent = `Score: ${qScore}`;
+          } else {
+            b.classList.add("wrong");
+            all[item.answer].classList.add("correct");
+          }
+          qExpEl.innerHTML = item.explanation;
+          qExpEl.style.display = "block";
+          qNextBtn.textContent = qIndex === questions.length - 1 ? "See My Score →" : "Next Question →";
+          qNextBtn.style.display = "inline-flex";
+        });
+        qOptsEl.appendChild(b);
+      });
+    }
+
+    qNextBtn.addEventListener("click", () => {
+      qIndex++;
+      if (qIndex < questions.length) {
+        renderQuestion();
+      } else {
+        quizScreen.style.display = "none";
+        resultsScreen.style.display = "block";
+        document.getElementById("final-score").textContent = `${qScore}/${questions.length}`;
+        document.getElementById("result-title").textContent =
+          qScore === questions.length ? "Holiday Neuroscientist!" : qScore >= 3 ? "Sharp Cortex!" : "Myth-Busted!";
+        document.getElementById("result-message").textContent =
+          "Want the full pharmacology behind these? Head over to Synapse & Ink on Substack.";
+      }
+    });
+
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      qIndex = 0;
+      qScore = 0;
+      resultsScreen.style.display = "none";
+      quizScreen.style.display = "block";
+      renderQuestion();
+    });
+
     renderQuestion();
+
+    // 3. Neuron Match Memory Game
+    const pairs = [
+      { id: 1, label: "Dopamine" },
+      { id: 1, label: "Motivation & Reward" },
+      { id: 2, label: "Prefrontal Cortex" },
+      { id: 2, label: "Focus & Planning" },
+      { id: 3, label: "Amygdala" },
+      { id: 3, label: "Threat & Emotion" },
+      { id: 4, label: "Hippocampus" },
+      { id: 4, label: "Memory Formation" }
+    ];
+
+    const grid = document.getElementById("match-grid");
+    const matchStatus = document.getElementById("match-status");
+    let flipped = [];
+    let matchedCount = 0;
+    let moves = 0;
+    let lockBoard = false;
+
+    function initMatchGame() {
+      grid.innerHTML = "";
+      flipped = [];
+      matchedCount = 0;
+      moves = 0;
+      lockBoard = false;
+      matchStatus.textContent = "Pairs found: 0 / 4 · Moves: 0";
+
+      const shuffled = [...pairs].sort(() => Math.random() - 0.5);
+      shuffled.forEach((item) => {
+        const card = document.createElement("button");
+        card.className = "match-card";
+        card.dataset.id = item.id;
+        card.dataset.label = item.label;
+        card.textContent = "?";
+
+        card.addEventListener("click", () => {
+          if (lockBoard || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+          card.classList.add("flipped");
+          card.textContent = item.label;
+          flipped.push(card);
+
+          if (flipped.length === 2) {
+            moves++;
+            lockBoard = true;
+            const [a, b] = flipped;
+            if (a.dataset.id === b.dataset.id) {
+              a.classList.add("matched");
+              b.classList.add("matched");
+              matchedCount++;
+              flipped = [];
+              lockBoard = false;
+              matchStatus.textContent =
+                matchedCount === 4
+                  ? `You matched them all in ${moves} moves! ✦`
+                  : `Pairs found: ${matchedCount} / 4 · Moves: ${moves}`;
+            } else {
+              setTimeout(() => {
+                a.classList.remove("flipped");
+                b.classList.remove("flipped");
+                a.textContent = "?";
+                b.textContent = "?";
+                flipped = [];
+                lockBoard = false;
+                matchStatus.textContent = `Pairs found: ${matchedCount} / 4 · Moves: ${moves}`;
+              }, 750);
+            }
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("reset-match-btn").addEventListener("click", initMatchGame);
+    initMatchGame();
+
+    // 4. Random Brain Fact Drawer
+    const facts = [
+      "Your brain uses about 20% of your body's energy—even when you're just staring at the ceiling.",
+      "Body-doubling (studying near someone else) works partly because gentle social presence nudges focus.",
+      "The Yerkes-Dodson curve shows too little stress causes boredom—and too much causes shutdown.",
+      "Nostalgic Christmas scents hit the olfactory bulb, which connects directly to the memory center (hippocampus).",
+      "Crochet and repetitive crafts can act like tactile fidgets, lowering stress hormones while keeping hands busy."
+    ];
+    let lastFact = -1;
+    document.getElementById("fact-btn").addEventListener("click", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * facts.length);
+      } while (idx === lastFact);
+      lastFact = idx;
+      document.getElementById("fact-box").textContent = facts[idx];
+    });
   </script>
 </body>
 </html>
