@@ -4,6 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Synapse &amp; Ink — Issue No. 01</title>
+  <meta name="description" content="Synapse &amp; Ink is an independent Filipino-led neuroscience magazine turning cold clinical data into stories." />
+  <meta name="theme-color" content="#f6f3ec" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Synapse &amp; Ink" />
+  <meta property="og:title" content="Synapse &amp; Ink — Issue No. 01" />
+  <meta property="og:description" content="An independent Filipino-led neuroscience magazine. Turning cold clinical data into stories." />
+  <meta property="og:url" content="https://synapse-and-ink.github.io/synapse-and-ink/" />
+  <meta property="og:image" content="https://synapse-and-ink.github.io/synapse-and-ink/social-cover.svg" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Synapse &amp; Ink — Issue No. 01" />
+  <meta name="twitter:description" content="An independent Filipino-led neuroscience magazine." />
+  <meta name="twitter:image" content="https://synapse-and-ink.github.io/synapse-and-ink/social-cover.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -281,13 +297,65 @@
       .match-grid { grid-template-columns: repeat(2, 1fr); }
       .sec-note { margin-left: 0; width: 100%; }
     }
+ 
+    /* Responsive refinements: these rules only affect tablet and phone widths. */
+    .brand-lockup { display:flex; align-items:center; gap:.55rem; white-space:nowrap; }
+    .brand-lockup img { width:27px; height:34px; object-fit:contain; display:block; }
+    @media (max-width: 780px) {
+      .topstrip { padding:.55rem .8rem; align-items:flex-start; gap:.45rem; }
+      .brand-lockup { font-size:.67rem !important; }
+      .brand-lockup img { width:23px; height:29px; }
+      .nav-links { width:100%; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:.85rem; padding:.2rem 0 .35rem; scrollbar-width:thin; -webkit-overflow-scrolling:touch; }
+      .nav-links a, .nav-links button { flex:0 0 auto; font-size:.66rem; }
+      .wrap { width:100%; padding:1.15rem .85rem 3.25rem; }
+      .hero { grid-template-columns:minmax(0,1fr); gap:1.25rem; padding-bottom:1.6rem; margin-bottom:1.8rem; }
+      .hero-title { font-size:clamp(3rem, 14vw, 4.6rem); overflow-wrap:anywhere; }
+      .hero-lead { font-size:1rem; }
+      .polaroid { width:min(100%, 300px); margin:.3rem auto .4rem; }
+      .scrap { padding:1.05rem; margin-bottom:1.5rem; }
+      .sec-head { flex-wrap:wrap; gap:.35rem .6rem; }
+      .sec-title { font-size:clamp(1.55rem, 7vw, 2.15rem); }
+      .sec-note { margin-left:0; width:100%; }
+      .grid-2 { grid-template-columns:minmax(0,1fr); gap:.85rem; }
+      .article-item { grid-template-columns:minmax(0,1fr); gap:.65rem; align-items:start; }
+      .article-item h3 { font-size:1.45rem; }
+      .article-item .btn { justify-self:start; }
+      .btn-row { gap:.5rem; }
+      .btn { max-width:100%; white-space:normal; text-align:center; }
+      .activity-tabs { gap:.4rem; }
+      .activity-tab { flex:1 1 42%; padding:.55rem .45rem; font-size:.62rem; }
+      .match-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .match-card { min-height:66px; height:auto; }
+      .modal { padding:.4rem; align-items:flex-end; }
+      .modal-sheet { width:100%; max-height:94dvh; padding:1.1rem .95rem; border-width:1.5px; box-shadow:3px 3px 0 var(--border); }
+      .modal-sheet h2 { font-size:1.6rem !important; }
+      .modal-body { font-size:.94rem; line-height:1.72; overflow-wrap:anywhere; }
+      .modal-body .article-deck { font-size:1.25rem; }
+      .modal-body h3 { font-size:1.55rem; }
+      .modal-body .source-card { padding:.8rem; overflow-wrap:anywhere; }
+      .modal-body .source-card a { overflow-wrap:anywhere; word-break:break-word; }
+      footer { align-items:flex-start; flex-direction:column; gap:.7rem; font-size:.68rem; }
+      .ticker { font-size:.65rem; }
+    }
+    @media (max-width: 390px) {
+      .topstrip a { font-size:.61rem; }
+      .wrap { padding-left:.7rem; padding-right:.7rem; }
+      .scrap { padding:.9rem; }
+      .hero-title { font-size:2.9rem; }
+      .btn-row > .btn { flex:1 1 100%; }
+      .activity-tab { flex-basis:100%; }
+    }
+    @media (min-width: 781px) {
+      .brand-lockup img { width:24px; height:30px; }
+    }
+
   </style>
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
   <nav class="topstrip">
-    <a href="#top" style="font-weight: 700;">SYNAPSE &amp; INK // INDEPENDENT MAGAZINE</a>
+    <a href="#top" class="brand-lockup" aria-label="Synapse and Ink home"><img src="logo.svg" alt="" /><span>SYNAPSE &amp; INK // INDEPENDENT MAGAZINE</span></a>
     <div class="nav-links">
       <a href="#about">00.ABOUT</a>
       <a href="#spotlight">01.PH</a>
