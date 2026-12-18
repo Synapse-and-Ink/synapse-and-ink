@@ -121,7 +121,8 @@
       line-height: 0.94; letter-spacing: -0.02em; margin: 0.3rem 0 0.8rem;
     }
     .hero-title em { color: var(--pen); font-style: italic; }
-    .hero-lead { font: 1.08rem/1.7 Georgia, "Times New Roman", serif; max-width: 500px; margin-bottom: 1.3rem; }
+    p, .hero-lead, .article-item p, .note-strip, .modal-body p, #chapter-body { font-family: Inter, Arial, sans-serif; }
+    .hero-lead { font: 1.08rem/1.7 Inter, Arial, sans-serif; max-width: 500px; margin-bottom: 1.3rem; }
     .meta-row { font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 
     .polaroid {
@@ -189,7 +190,7 @@
     .article-item { border-bottom: 1px dashed var(--border); padding: 1rem 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
     .article-item:last-child { border-bottom: none; }
     .article-item h3 { font-family: "Instrument Serif", serif; font-size: 1.6rem; line-height: 1.1; margin: 0.2rem 0; }
-    .article-item p { font: 0.98rem/1.55 Georgia, "Times New Roman", serif; color: var(--muted); max-width: 600px; }
+    .article-item p { font: 0.98rem/1.55 Inter, Arial, sans-serif; color: var(--muted); max-width: 600px; }
 
     /* Modal */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 800; display: none; align-items: center; justify-content: center; padding: 1rem; }
@@ -249,6 +250,13 @@
       .reveal-on-scroll { opacity:1; transform:none; transition:none; }
       .ticker-track { animation-duration: 60s; }
     }
+
+    .activity-tabs { display:flex; gap:.5rem; flex-wrap:wrap; margin:0 0 1rem; border-bottom:1px solid var(--border); padding-bottom:.65rem; }
+    .activity-tab { font:700 .7rem "Space Mono",monospace; text-transform:uppercase; letter-spacing:.03em; border:1.5px solid var(--border); background:transparent; color:var(--ink); padding:.5rem .75rem; cursor:pointer; }
+    .activity-tab[aria-selected="true"] { background:var(--hi); color:#171717; box-shadow:2px 2px 0 var(--border); }
+    .activity-panel[hidden] { display:none !important; }
+    .activity-panel { animation: panel-in .28s ease both; }
+    @keyframes panel-in { from { opacity:0; transform:translateY(7px) rotate(-.35deg); } to { opacity:1; transform:translateY(0) rotate(0); } }
 
     /* Ethics */
     .ethics-res { margin-top: 0.9rem; padding: 0.85rem 1rem; background: var(--hi); color: #171717; border: 1.5px solid #171717; font-size: 0.9rem; display: none; }
@@ -382,9 +390,13 @@
       <div class="sec-head">
         <span class="sec-num">02 //</span>
         <h2 class="sec-title">The Scrapbook Lab</h2>
-        <span class="sec-note">poke around</span>
+        <span class="sec-note">two small experiments</span>
       </div>
-      <div class="grid-2">
+      <div class="activity-tabs" role="tablist" aria-label="Lab activities">
+        <button class="activity-tab" id="tab-eeg" role="tab" aria-selected="true" aria-controls="panel-eeg" data-activity-tab="panel-eeg">01 / EEG waveform</button>
+        <button class="activity-tab" id="tab-stroop" role="tab" aria-selected="false" aria-controls="panel-stroop" data-activity-tab="panel-stroop" tabindex="-1">02 / Stroop test</button>
+      </div>
+      <div class="activity-panel" id="panel-eeg" role="tabpanel" aria-labelledby="tab-eeg">
         <div class="scrap tilt-l" style="margin-bottom: 2rem;">
           <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.4rem;">EXP. A — EEG WAVEFORM</div>
           <div class="pills" id="eeg-pills">
@@ -396,7 +408,8 @@
           <canvas id="eeg-canvas" width="440" height="145"></canvas>
           <div class="note-strip" id="eeg-info"><strong>Alpha (8–12 Hz):</strong> Calm wakefulness—like crocheting or listening to one song on repeat.</div>
         </div>
-
+      </div>
+      <div class="activity-panel" id="panel-stroop" role="tabpanel" aria-labelledby="tab-stroop" hidden>
         <div class="scrap tilt-r" style="margin-bottom: 2rem;">
           <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.4rem;">EXP. B — STROOP TEST</div>
           <div class="stroop-stage">
@@ -471,15 +484,19 @@
       <div class="sec-head">
         <span class="sec-num">04 //</span>
         <h2 class="sec-title">Neuro-Ethics Dilemma</h2>
+        <span class="sec-note">whose brain data is it?</span>
       </div>
-      <p style="font-size: 1.05rem; margin-bottom: 1rem;">
-        <strong>Q:</strong> Should schools be allowed to use affordable EEG headbands to spot students struggling to focus?
-      </p>
+      <p style="font-size:1rem; margin-bottom:.65rem;"><strong>THE CASE FILE / 01</strong></p>
+      <p style="font-size:1rem; margin-bottom:1rem;">A school is considering affordable EEG headbands that estimate students' attention during lessons. The school says the data could help identify learners who need support. Students worry that scores could be inaccurate, shared, or used to judge them.</p>
+      <p style="font-size:1rem; margin-bottom:1rem;"><strong>Where do you stand?</strong> Should a school be allowed to run this programme?</p>
       <div class="btn-row">
-        <button class="btn dilemma-btn" data-choice="allow">Yes (with consent) to help early</button>
-        <button class="btn dilemma-btn" data-choice="ban">No — protect student brain privacy</button>
+        <button class="btn dilemma-btn" data-choice="allow">Yes, only if voluntary and protected</button>
+        <button class="btn dilemma-btn" data-choice="ban">No, not for classroom monitoring</button>
       </div>
-      <div class="ethics-res" id="dilemma-result"></div>
+      <div class="ethics-res" id="dilemma-result" aria-live="polite"></div>
+      <div class="btn-row" style="margin-top:1rem;">
+        <button class="btn btn-blue open-article" data-id="brain-data">Read the full ethics feature ↗</button>
+      </div>
     </section>
 
     <!-- 05. Games -->
@@ -489,7 +506,11 @@
         <h2 class="sec-title">Back-Page Games</h2>
         <span class="sec-note">procrastinate productively</span>
       </div>
-      <div class="grid-2">
+      <div class="activity-tabs" role="tablist" aria-label="Back-page activities">
+        <button class="activity-tab" id="tab-quiz" role="tab" aria-selected="true" aria-controls="panel-quiz" data-activity-tab="panel-quiz">01 / Neuro-myth quiz</button>
+        <button class="activity-tab" id="tab-match" role="tab" aria-selected="false" aria-controls="panel-match" data-activity-tab="panel-match" tabindex="-1">02 / Neuron match</button>
+      </div>
+      <div class="activity-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
         <div class="scrap" style="margin-bottom: 2rem;">
           <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.5rem;">WINTER NEURO-MYTH QUIZ</div>
           <div id="quiz-screen">
@@ -512,7 +533,8 @@
             </div>
           </div>
         </div>
-
+      </div>
+      <div class="activity-panel" id="panel-match" role="tabpanel" aria-labelledby="tab-match" hidden>
         <div class="scrap" style="margin-bottom: 2rem;">
           <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.5rem;">NEURON MATCH</div>
           <div class="match-grid" id="match-grid"></div>
@@ -565,6 +587,27 @@
         revealObserver.observe(el);
       });
     }
+
+    // Independent tabs for each interactive activity.
+    document.querySelectorAll("[data-activity-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const group = tab.closest("section");
+        group.querySelectorAll("[data-activity-tab]").forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+          item.tabIndex = selected ? 0 : -1;
+        });
+        group.querySelectorAll(".activity-panel").forEach((panel) => { panel.hidden = panel.id !== tab.dataset.activityTab; });
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const tabs = [...tab.closest("[role=tablist]").querySelectorAll("[data-activity-tab]")];
+          const next = tabs[(tabs.indexOf(tab) + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          next.click(); next.focus();
+        }
+      });
+    });
 
     // Dark Mode
     const modeBtn = document.getElementById("mode-btn");
@@ -827,6 +870,44 @@
           <p class="disclaimer">Educational science communication only. This article does not diagnose ADHD or recommend treatment. People differ, and persistent attention difficulties deserve compassionate, individual support.</p>
           <p class="end-note">That's the trilogy. Keep asking better questions. ✳</p>
         `
+      },
+      "brain-data": {
+        tag: "MEDICAL ETHICS · STUDENT PRIVACY",
+        title: "When Brain Data Meets School Rules",
+        html: `
+          <p class="article-deck">A school wants to help students focus. But should a classroom be allowed to measure the brain to do it?</p>
+          <div class="byline"><span>SYNAPSE &amp; INK</span><span>ISSUE NO. 01</span><span>NEUROETHICS · PHILIPPINES</span></div>
+          <p class="dropcap">Imagine a school announcing a new learning tool: a lightweight EEG headband that records electrical activity from the scalp during class. The school says it could help teachers notice when students are tired, distracted, or having difficulty staying engaged. It sounds innovative. It also raises a difficult question: who gets to measure a student's brain, and what are they allowed to do with the information?</p>
+          <h3>First, what can an EEG actually tell us?</h3>
+          <p>Electroencephalography, or EEG, records patterns of electrical activity detected by electrodes placed on the scalp. Researchers and clinicians use EEG for specific purposes, including studying brain activity and helping evaluate certain neurological conditions. Consumer devices may display simplified attention or relaxation scores.</p>
+          <p>Those scores need careful interpretation. An EEG does not read thoughts, reveal intentions, or provide a simple measurement of intelligence, effort, honesty, or learning. A classroom attention score is not the same thing as a medical diagnosis. Movement, blinking, electrode contact, the task being performed, and the device's algorithm can all affect the signal.</p>
+          <div class="margin-note"><strong>Keep the distinction clear:</strong> a wearable may estimate a limited signal under specific conditions. It cannot reliably label a student as lazy, inattentive, or incapable.</div>
+          <h3>The possible benefit: support, not surveillance</h3>
+          <p>There is a reasonable argument for exploring technology that helps students understand their own learning environments. Carefully designed tools, used voluntarily and with qualified guidance, might support research or help a person notice patterns in their own attention. Schools also have a responsibility to make learning accessible and respond when a student asks for help.</p>
+          <p>But a device should not become a shortcut for deciding who deserves extra help. A student who looks away may be thinking. A student who moves may still be listening. A student who struggles to concentrate may be tired, anxious, overwhelmed by noise, confused by the lesson, or dealing with something unrelated to a medical condition. One signal cannot explain the whole person.</p>
+          <h3>The risks: consent, pressure, and labels</h3>
+          <p>Consent is more complicated in a school than it first appears. If a teacher or administrator asks students to wear a device, a student may feel that saying no could affect grades, discipline, recommendations, or how adults see them. A form signed under pressure is not the same as a freely made choice.</p>
+          <p>There is also the risk of turning an uncertain measurement into a permanent label. If a dashboard marks a student as having low focus, teachers might lower expectations or classmates might stigmatize them. False alarms could create unnecessary worry; missed signals could create false reassurance. Neither outcome is fair when the technology is not designed or validated for that decision.</p>
+          <p>Brain-related data can also be deeply personal. Even when a device does not capture thoughts, recordings and derived scores may reveal patterns about a person's state or behaviour. Who can see them? How long are they stored? Can a vendor use them to improve a product? Could they be shared with parents, teachers, advertisers, or other organizations? These questions should be answered before any collection begins.</p>
+          <h3>What Philippine privacy law says</h3>
+          <p>The Philippines' Data Privacy Act of 2012 (Republic Act No. 10173) treats information about a person's health and education as sensitive personal information. Section 13 sets conditions for when sensitive personal information may be processed, including consent that is specific to the purpose, subject to the law's other exceptions. The Act also requires reasonable and appropriate safeguards for personal information.</p>
+          <p>The National Privacy Commission has published education-sector guidance emphasizing accountability, a clear and legitimate purpose, proportionality, and careful handling of student information. Schools remain responsible for data they process, including when a service provider handles it for them. A school should not assume that buying a device or obtaining a general permission slip automatically makes every use appropriate or lawful.</p>
+          <div class="margin-note"><strong>Important:</strong> This is a general educational summary, not legal advice. Whether a particular EEG programme is lawful depends on its actual purpose, data collected, legal basis, safeguards, and circumstances. Schools should consult their data protection officer and qualified legal and clinical professionals before considering deployment.</div>
+          <h3>A better set of rules before any trial</h3>
+          <p>If a school is considering a limited research or support project, it should begin with a clear explanation of the purpose and evidence for the device. Students and parents or guardians should be told what is recorded, what the scores mean and do not mean, who can access the information, where it is stored, when it will be deleted, and whether any outside company receives it.</p>
+          <p>Participation should be genuinely voluntary, with no academic or disciplinary penalty for declining. Students should have a meaningful way to withdraw. Raw recordings and identifiable scores should be restricted to people who truly need access, protected with appropriate security, and never repurposed for advertising, ranking, punishment, or unrelated profiling. The school should also provide a non-digital way to request learning support.</p>
+          <p>No EEG score should be used by itself to diagnose a condition, grade a student, discipline them, or decide their academic future. If a student is struggling, the first response should be a conversation and supportive assessment, not a label generated by a dashboard.</p>
+          <h3>So, should schools use EEG headbands?</h3>
+          <p>There is no simple yes or no that fits every possible device or project. A carefully reviewed, voluntary research activity with strong safeguards is different from mandatory classroom monitoring. The purpose matters. The quality of the evidence matters. The student's rights and dignity matter most.</p>
+          <p>Schools exist to help young people learn, not to turn every moment of attention into a number. Innovation is worth pursuing only when it serves students without making them feel watched, judged, or reduced to a brain signal.</p>
+          <div class="source-card"><div class="source-label">research &amp; policy notes</div><ol>
+            <li>Republic Act No. 10173 (2012). <em>Data Privacy Act of 2012</em>, especially Sections 3, 11, 13 and 20. <a href="https://privacy.gov.ph/DATA-PRIVACY-ACT/" target="_blank" rel="noopener">Read the National Privacy Commission's text ↗</a></li>
+            <li>National Privacy Commission. <em>Data Privacy and Protection in the Education Sector Advisory No. 2020-1.</em> <a href="https://privacy.gov.ph/wp-content/uploads/2023/05/DP-Council-Education-Sector-Advisory-No.-2020-1.pdf" target="_blank" rel="noopener">Read the advisory ↗</a></li>
+            <li>National Privacy Commission. <em>Implementing Rules and Regulations of the Data Privacy Act of 2012.</em> <a href="https://privacy.gov.ph/implementing-rules-regulations-data-privacy-act-%202012/" target="_blank" rel="noopener">Read the rules ↗</a></li>
+          </ol></div>
+          <p class="disclaimer">This article is educational science communication, not medical or legal advice. It does not claim that a particular EEG product is accurate or suitable for classroom use.</p>
+          <p class="end-note">A student's brain is not a classroom scoreboard. ✳</p>
+        `
       }
     });
 
@@ -856,8 +937,8 @@
       b.addEventListener("click", () => {
         const r = document.getElementById("dilemma-result"); r.style.display = "block";
         r.innerHTML = b.dataset.choice === "allow"
-          ? "<strong>You leaned Beneficence:</strong> Early detection can help underserved learners—if raw data stays strictly encrypted."
-          : "<strong>You leaned Autonomy &amp; Privacy:</strong> Tracking focus risks turning normal daydreaming into something punished.";
+          ? "<strong>Your position prioritizes potential support.</strong> That benefit would require genuinely voluntary participation, clear evidence that the tool is fit for the stated purpose, strict access limits, a deletion schedule, and no use of scores for grading or discipline. Consent alone does not solve every privacy or fairness concern."
+          : "<strong>Your position prioritizes privacy and dignity.</strong> EEG estimates can be misunderstood, and students may feel pressured to participate. Schools can often begin with less intrusive supports, such as conversations, classroom adjustments, and access to learning support. Any proposed use needs careful scrutiny.";
       });
     });
 
