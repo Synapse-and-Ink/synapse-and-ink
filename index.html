@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Synapse &amp; Ink — Zine / Field Notes</title>
+  <title>Synapse &amp; Ink — Issue No. 01</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Reenie+Beanie&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,13 +40,13 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: "Inter", sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       color: var(--ink);
       background-color: var(--paper);
       background-image:
         linear-gradient(90deg, transparent 58px, var(--margin) 58px, var(--margin) 59px, transparent 59px),
         repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--line) 27px, var(--line) 28px);
-      line-height: 1.58;
+      line-height: 1.72;
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -121,7 +121,7 @@
       line-height: 0.94; letter-spacing: -0.02em; margin: 0.3rem 0 0.8rem;
     }
     .hero-title em { color: var(--pen); font-style: italic; }
-    .hero-lead { font-size: 1rem; max-width: 500px; margin-bottom: 1.3rem; }
+    .hero-lead { font: 1.08rem/1.7 Georgia, "Times New Roman", serif; max-width: 500px; margin-bottom: 1.3rem; }
     .meta-row { font-family: "Space Mono", monospace; font-size: 0.74rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
 
     .polaroid {
@@ -189,7 +189,7 @@
     .article-item { border-bottom: 1px dashed var(--border); padding: 1rem 0; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
     .article-item:last-child { border-bottom: none; }
     .article-item h3 { font-family: "Instrument Serif", serif; font-size: 1.6rem; line-height: 1.1; margin: 0.2rem 0; }
-    .article-item p { font-size: 0.92rem; color: var(--muted); max-width: 600px; }
+    .article-item p { font: 0.98rem/1.55 Georgia, "Times New Roman", serif; color: var(--muted); max-width: 600px; }
 
     /* Modal */
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 800; display: none; align-items: center; justify-content: center; padding: 1rem; }
@@ -213,8 +213,18 @@
     .article-item:hover { padding-left: .65rem; background: color-mix(in srgb, var(--hi) 18%, transparent); }
     .article-item .btn { transition: transform .18s ease; }
     .article-item:hover .btn { transform: translateX(3px); }
-    .reveal-on-scroll { opacity: 0; transform: translateY(18px) rotate(-.25deg); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.8,.2,1); }
-    .reveal-on-scroll.is-visible { opacity: 1; transform: none; }
+    .reveal-on-scroll { opacity: 0; transform: translateY(30px) rotate(var(--entry-angle, -3deg)); transition: opacity .72s ease, transform .82s cubic-bezier(.2,.8,.2,1); will-change: opacity, transform; }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0) rotate(0deg); }
+    .article-item.reveal-on-scroll { transition-delay: .04s; }
+    .scrap.reveal-on-scroll { transform-origin: 50% 45%; }
+    .sec-head.reveal-on-scroll { transform-origin: left center; }
+    .article-item h3 { transition: color .25s ease, transform .3s ease; }
+    .article-item:hover h3 { color: var(--pen); transform: translateX(3px); }
+    .source-card { position: relative; }
+    .source-card::before { content: "RESEARCH / MARGIN NOTES"; display: block; font: .58rem "Space Mono", monospace; letter-spacing: .12em; color: var(--pen); margin-bottom: .55rem; }
+    .source-card .source-label { font: 1.55rem "Reenie Beanie", cursive; color: var(--red); transform: rotate(-1deg); transform-origin: left; }
+    .source-card li { font-family: Georgia, "Times New Roman", serif; }
+    .source-card a { font-family: "Space Mono", monospace; font-size: .76em; }
     .modal-sheet { max-width: 820px; }
     .modal-body { font-size: 1rem; line-height: 1.8; }
     .modal-body .article-deck { font: italic 1.45rem/1.35 "Instrument Serif", Georgia, serif; color: var(--pen); margin: .3rem 0 1.35rem; }
@@ -269,7 +279,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <nav class="topstrip">
-    <a href="#top" style="font-weight: 700;">SYNAPSE &amp; INK // ZINE</a>
+    <a href="#top" style="font-weight: 700;">SYNAPSE &amp; INK // INDEPENDENT MAGAZINE</a>
     <div class="nav-links">
       <a href="#about">00.ABOUT</a>
       <a href="#spotlight">01.PH</a>
@@ -283,7 +293,7 @@
 
   <div class="ticker">
     <div class="ticker-track">
-      <span>EST. 2026 · MANILA, PH</span><span>★</span><span>NO TEXTBOOK JARGON</span><span>★</span>
+      <span>VOL. 01 · MANILA, PH</span><span>★</span><span>NO TEXTBOOK JARGON</span><span>★</span>
       <span>ADHD · NEUROPHARMACOLOGY · ETHICS</span><span>★</span><span>@SYNAPSEANDINK</span><span>★</span>
       <span>EST. 2026 · MANILA, PH</span><span>★</span><span>NO TEXTBOOK JARGON</span><span>★</span>
       <span>ADHD · NEUROPHARMACOLOGY · ETHICS</span><span>★</span><span>@SYNAPSEANDINK</span><span>★</span>
@@ -294,7 +304,7 @@
     <!-- Hero -->
     <header class="hero">
       <div>
-        <div class="stamp">ISSUE 01 // THE UNDER-AROUSED MIND</div>
+        <div class="stamp">ISSUE NO. 01 // THE UNDER-AROUSED MIND</div>
         <div class="meta-row">
           <span>MANILA, PHILIPPINES</span>
           <span>BY @SYNAPSEANDINK</span>
@@ -548,8 +558,9 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
-      document.querySelectorAll(".scrap, .sec-head, .article-item").forEach((el) => {
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".scrap, .sec-head, .article-item, .polaroid").forEach((el, index) => {
+        el.style.setProperty("--entry-angle", index % 2 === 0 ? "-4deg" : "4deg");
         el.classList.add("reveal-on-scroll");
         revealObserver.observe(el);
       });
