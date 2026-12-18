@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-labelledby="t d">
+<title id="t">Synapse &amp; Ink logo</title><desc id="d">A navy fountain pen nib containing a cream brain drawing.</desc>
+<rect width="300" height="420" fill="#f7f7ee"/>
+<path fill="#222f62" d="M48 20H252L238 82H62Z M64 96H236L280 242Q206 302 166 392L150 407L134 392Q94 302 20 242Z"/>
+<path d="M150 111V388" stroke="#f7f7ee" stroke-width="7" fill="none"/>
+<g fill="none" stroke="#f7f7ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M145 132C120 105 84 123 81 151C52 153 39 183 55 205C35 227 49 260 72 267C67 296 91 314 116 306C127 331 147 335 150 320"/>
+<path d="M155 132C180 105 216 123 219 151C248 153 261 183 245 205C265 227 251 260 228 267C233 296 209 314 184 306C173 331 153 335 150 320"/>
+<path d="M83 156C101 169 121 166 136 149M65 204C84 194 101 199 113 216M82 264C101 252 119 255 130 271M119 306C132 294 142 295 150 303"/>
+<path d="M217 156C199 169 179 166 164 149M235 204C216 194 199 199 187 216M218 264C199 252 181 255 170 271M181 306C168 294 158 295 150 303"/>
+</g>
+<path fill="#222f62" d="M136 405Q150 417 164 405Q150 396 136 405Z"/>
+</svg>
