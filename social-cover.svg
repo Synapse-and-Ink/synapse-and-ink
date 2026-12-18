@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><pattern id="lines" width="1200" height="32" patternUnits="userSpaceOnUse"><path d="M0 31.5H1200" stroke="#d9dce1" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="630" fill="#f7f5eb"/><rect width="1200" height="630" fill="url(#lines)"/>
+<path d="M0 0H1200V630H0Z" fill="none" stroke="#222f62" stroke-width="14"/>
+<path d="M65 52H1135" stroke="#9c2546" stroke-width="4"/>
+<text x="600" y="145" text-anchor="middle" font-family="Georgia,serif" font-size="84" font-weight="bold" letter-spacing="2" fill="#222f62">SYNAPSE &amp; INK</text>
+<text x="600" y="195" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" letter-spacing="7" fill="#222f62">INDEPENDENT NEUROSCIENCE MAGAZINE</text>
+<path d="M65 222H1135" stroke="#9c2546" stroke-width="2"/>
+<image href="logo.svg" x="440" y="218" width="320" height="355"/>
+<text x="600" y="594" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#222f62">ISSUE NO. 01  ·  MANILA, PH</text>
+</svg>
