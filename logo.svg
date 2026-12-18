@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" role="img" aria-labelledby="t d">
-<title id="t">Synapse &amp; Ink logo</title><desc id="d">A navy fountain pen nib containing a cream brain drawing.</desc>
-<rect width="300" height="420" fill="#f7f7ee"/>
-<path fill="#222f62" d="M48 20H252L238 82H62Z M64 96H236L280 242Q206 302 166 392L150 407L134 392Q94 302 20 242Z"/>
-<path d="M150 111V388" stroke="#f7f7ee" stroke-width="7" fill="none"/>
-<g fill="none" stroke="#f7f7ee" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-<path d="M145 132C120 105 84 123 81 151C52 153 39 183 55 205C35 227 49 260 72 267C67 296 91 314 116 306C127 331 147 335 150 320"/>
-<path d="M155 132C180 105 216 123 219 151C248 153 261 183 245 205C265 227 251 260 228 267C233 296 209 314 184 306C173 331 153 335 150 320"/>
-<path d="M83 156C101 169 121 166 136 149M65 204C84 194 101 199 113 216M82 264C101 252 119 255 130 271M119 306C132 294 142 295 150 303"/>
-<path d="M217 156C199 169 179 166 164 149M235 204C216 194 199 199 187 216M218 264C199 252 181 255 170 271M181 306C168 294 158 295 150 303"/>
-</g>
-<path fill="#222f62" d="M136 405Q150 417 164 405Q150 396 136 405Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><title>Synapse &amp; Ink circular logo</title><circle cx="150" cy="150" r="143" fill="#f5f2e8" stroke="#202e62" stroke-width="13"/><circle cx="150" cy="150" r="132" fill="none" stroke="#202e62" stroke-width="2.5"/><path fill="#202e62" d="M108 47H192L185 70H115Z M112 78H188L226 164Q188 205 160 264L150 278L140 264Q112 205 74 164Z"/><path d="M150 91V266" stroke="#f5f2e8" stroke-width="6"/><g fill="none" stroke="#f5f2e8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"><path d="M145 104C124 83 96 99 94 121C72 123 61 145 73 163C57 180 67 205 86 210C82 232 101 246 121 239C132 257 146 259 150 247"/><path d="M155 104C176 83 204 99 206 121C228 123 239 145 227 163C243 180 233 205 214 210C218 232 199 246 179 239C168 257 154 259 150 247"/><path d="M96 125C111 137 127 134 139 120M78 164C94 156 108 160 119 174M91 209C108 200 121 203 132 216M122 239C134 230 144 231 150 239"/><path d="M204 125C189 137 173 134 161 120M222 164C206 156 192 160 181 174M209 209C192 200 179 203 168 216M178 239C166 230 156 231 150 239"/></g><circle cx="150" cy="163" r="6" fill="#f5f2e8"/><path fill="#202e62" d="M136 281Q150 293 164 281L150 272Z"/></svg>
