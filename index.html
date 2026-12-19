@@ -1157,6 +1157,26 @@
     }
     document.getElementById("reset-match-btn").addEventListener("click", initMatch);
     initMatch();
+
+    // Center the selected page section when using the main navigation.
+    document.querySelectorAll(".nav-links a[href^='#']").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        if (link.getAttribute("href") === "#top") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const targetTop = target.getBoundingClientRect().top + window.scrollY;
+          const targetCenter = targetTop + target.offsetHeight / 2;
+          window.scrollTo({
+            top: Math.max(0, targetCenter - window.innerHeight / 2),
+            behavior: "smooth"
+          });
+        }
+        history.replaceState(null, "", link.getAttribute("href"));
+      });
+    });
   </script>
 </body>
 </html>
