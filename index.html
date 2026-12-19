@@ -46,7 +46,7 @@
       --ink: #f4f1ea;
       --muted: #a8a29e;
       --pen: #60a5fa;
-      --hi: rgba(250, 204, 21, 0.28);
+      --hi: #fef08a; /* keep the original highlighter yellow consistent in both themes */
       --red: #f87171;
       --tape: rgba(217, 199, 152, 0.22);
       --border: #e7e5e4;
@@ -76,7 +76,7 @@
     .mono { font-family: "Space Mono", monospace; }
     .serif { font-family: "Instrument Serif", Georgia, serif; }
     .scrawl { font-family: "Reenie Beanie", cursive; }
-    mark { background: var(--hi); color: var(--ink); padding: 0 0.2em; }
+    mark { background: var(--hi); color: #171717; padding: 0 0.2em; }
 
     /* Top Zine Strip */
     .topstrip {
@@ -334,6 +334,7 @@
       .modal-body h3 { font-size:1.55rem; }
       .modal-body .source-card { padding:.8rem; overflow-wrap:anywhere; }
       .modal-body .source-card a { overflow-wrap:anywhere; word-break:break-word; }
+      .support-grid { grid-template-columns:minmax(0,1fr); gap:.85rem; }
       footer { align-items:flex-start; flex-direction:column; gap:.7rem; font-size:.68rem; }
       .ticker { font-size:.65rem; }
     }
@@ -363,6 +364,7 @@
       <a href="#articles">03.READ</a>
       <a href="#ethics">04.ETHICS</a>
       <a href="#games">05.PLAY</a>
+      <a href="#support">06.SUPPORT</a>
       <button class="mode-btn" id="mode-btn">NIGHT</button>
     </div>
   </nav>
@@ -611,6 +613,39 @@
             <button class="btn" id="reset-match-btn">Shuffle</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="support" style="margin: 3rem 0;">
+      <div class="sec-head">
+        <span class="sec-num">06.</span>
+        <h2 class="sec-title">Support the Zine</h2>
+        <span class="sec-note">good science, shared generously</span>
+      </div>
+      <div class="scrap tape-top">
+        <span class="stamp">Reader-supported · Community-minded</span>
+        <h3 class="serif" style="font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin-bottom:.65rem;">Keep curiosity <mark>accessible.</mark></h3>
+        <p style="max-width:720px;margin-bottom:1.35rem;">Synapse &amp; Ink is a student-led neuroscience zine. We are building a reader-supported model that helps sustain independent publishing while responsibly supporting communities affected by neurological conditions.</p>
+        <div class="grid-2 support-grid">
+          <div class="scrap" style="margin:0;">
+            <div class="mono" style="font-size:.72rem;color:var(--pen);margin-bottom:.45rem;">01 / PUBLICATION FUNDING</div>
+            <h3 class="serif" style="font-size:1.8rem;margin-bottom:.4rem;">Support the Zine</h3>
+            <p style="font-size:.94rem;margin-bottom:.85rem;">Optional memberships will help cover research, design, hosting, and future issues. Supporter extras may include early access and downloadable editions. The public articles will remain free to read.</p>
+            <span class="stamp">Membership launch pending</span>
+          </div>
+          <div class="scrap" style="margin:0;">
+            <div class="mono" style="font-size:.72rem;color:var(--red);margin-bottom:.45rem;">02 / COMMUNITY FUND</div>
+            <h3 class="serif" style="font-size:1.8rem;margin-bottom:.4rem;">The NeuroCommunity Fund</h3>
+            <p style="font-size:.94rem;margin-bottom:.85rem;">Our proposed starting commitment is to allocate <strong>20% of eligible net membership revenue</strong> to a verified neurological-condition community partner. Separate campaign donations will be directed through an approved partner's official channel.</p>
+            <span class="stamp">Partner and approvals pending</span>
+          </div>
+        </div>
+        <div class="note-strip" style="margin-top:1rem;">
+          <strong>Our transparency promise:</strong> Before accepting payments or soliciting donations, we will confirm the partner, required permissions, payment arrangements, and contribution formula. We will publish campaign dates, the calculation basis, amounts allocated, transfer confirmations, and partner acknowledgments without exposing private donor information.
+        </div>
+        <h3 class="serif" style="font-size:1.55rem;margin:1.35rem 0 .45rem;">Where support goes</h3>
+        <p style="font-size:.94rem;max-width:760px;">Membership revenue and charitable contributions will be recorded separately. The proposed 20% applies to eligible net membership revenue after clearly disclosed fees, refunds, and adjustments. The remaining amount supports the publication. Direct donations will not be collected by Synapse &amp; Ink unless the fundraising arrangement is confirmed as authorized.</p>
+        <p class="mono" style="font-size:.68rem;color:var(--muted);margin-top:.85rem;">STATUS // PLANNING STAGE · NO PAYMENTS OR DONATIONS ARE CURRENTLY BEING COLLECTED THROUGH THIS WEBSITE.</p>
       </div>
     </section>
 
