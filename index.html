@@ -352,6 +352,24 @@
       .brand-lockup img { width:29px; height:41px; }
     }
 
+    /* Desktop-only scale-up. Phone and tablet sizing above stays unchanged. */
+    @media (min-width: 781px) {
+      body { font-size: 18px; }
+      .wrap { width: min(100% - 3rem, 1360px); max-width: 1360px; padding: 2.5rem 3rem 5.5rem 5.5rem; }
+      .hero { gap: 3rem; }
+      .hero-title { font-size: clamp(4rem, 6.8vw, 6.6rem); }
+      .hero-lead { font-size: 1.2rem; max-width: 620px; }
+      .sec-title { font-size: 2.55rem; }
+      .sec-num { font-size: .9rem; }
+      .sec-note { font-size: 1.6rem; }
+      .scrap { padding: 2rem; }
+      .grid-2 { gap: 2rem; }
+      .article-item { gap: 1.5rem; }
+      .article-item h3 { font-size: 1.75rem; }
+      .article-item p, .note-strip, #chapter-body { font-size: 1.08rem; }
+      .btn { font-size: .9rem; padding: .75rem 1.1rem; }
+    }
+
   </style>
 </head>
 <body>
