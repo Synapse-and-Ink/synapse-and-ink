@@ -389,7 +389,7 @@
       <a href="#spotlight">02.SCIENTISTS</a>
       <a href="#articles">03.ARTICLES</a>
       <a href="#ethics">04.ETHICS</a>
-      <a href="#lab">05.ACTIVITIES</a>
+      <a href="#activities">05.ACTIVITIES</a>
       <a href="#about">06.ABOUT</a>
       <a href="#support">07.SUPPORT</a>
       <button class="mode-btn" id="mode-btn">NIGHT</button>
@@ -436,7 +436,7 @@
     <!-- 07. Magazine Archive -->
     <section id="magazine" style="margin: 3rem 0;">
       <div class="sec-head">
-        <span class="sec-num">07 //</span>
+        <span class="sec-num">01 //</span>
         <h2 class="sec-title">The Magazine</h2>
         <span class="sec-note">collected pages &amp; ideas</span>
       </div>
@@ -448,37 +448,10 @@
       </div>
     </section>
 
-    <!-- 00. About / Mission / Vision -->
-    <section id="about" class="scrap tape-top tilt-r">
-      <div class="sec-head">
-        <span class="sec-num">00 //</span>
-        <h2 class="sec-title">About &amp; Mission</h2>
-        <span class="sec-note">what we're inking</span>
-      </div>
-      <div class="grid-2" style="gap: 1.4rem;">
-        <div>
-          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.35rem;">ABOUT // EST. 2026</div>
-          <p style="font-size: 0.94rem;">
-            <strong>Synapse &amp; Ink</strong> explores the intersections of neural structures and chemical reactions to show how they shape everything you feel, think, and do. We translate raw data, neurotransmitters, and receptor kinetics into human stories—bridging the gap between rigid lab science and your daily feed.
-          </p>
-        </div>
-        <div style="display: grid; gap: 0.9rem;">
-          <div style="border-left: 3px solid var(--red); padding-left: 0.85rem;">
-            <div class="mono" style="font-size: 0.7rem; color: var(--red); margin-bottom: 0.15rem;">MISSION</div>
-            <p style="font-size: 0.9rem; color: var(--muted);">To make neuroscience, pharmacology, and the molecular secrets of behavior approachable for anyone who wants more than surface-level science.</p>
-          </div>
-          <div style="border-left: 3px solid var(--pen); padding-left: 0.85rem;">
-            <div class="mono" style="font-size: 0.7rem; color: var(--pen); margin-bottom: 0.15rem;">VISION</div>
-            <p style="font-size: 0.9rem; color: var(--muted);">An inclusive community where we decode the chemistry of the mind together—and stop punishing brains for surviving their own chemistry.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 01. Filipino Neuroscientists Spotlight -->
     <section id="spotlight" class="scrap tape-top tilt-l">
       <div class="sec-head">
-        <span class="sec-num">01 //</span>
+        <span class="sec-num">02 //</span>
         <h2 class="sec-title">Neuroscientists in the Philippines</h2>
         <span class="sec-note">← new series!</span>
       </div>
@@ -494,43 +467,6 @@
         <button class="btn" id="prev-chapter">← PREV</button>
         <span class="mono" id="chapter-counter" style="font-size: 0.74rem;">1 / 3</span>
         <button class="btn" id="next-chapter">NEXT →</button>
-      </div>
-    </section>
-
-    <!-- 02. The Lab -->
-    <section id="lab">
-      <div class="sec-head">
-        <span class="sec-num">02 //</span>
-        <h2 class="sec-title">The Scrapbook Lab</h2>
-        <span class="sec-note">two small experiments</span>
-      </div>
-      <div class="activity-tabs" role="tablist" aria-label="Lab activities">
-        <button class="activity-tab" id="tab-eeg" role="tab" aria-selected="true" aria-controls="panel-eeg" data-activity-tab="panel-eeg">01 / EEG waveform</button>
-        <button class="activity-tab" id="tab-stroop" role="tab" aria-selected="false" aria-controls="panel-stroop" data-activity-tab="panel-stroop" tabindex="-1">02 / Stroop test</button>
-      </div>
-      <div class="activity-panel" id="panel-eeg" role="tabpanel" aria-labelledby="tab-eeg">
-        <div class="scrap tilt-l" style="margin-bottom: 2rem;">
-          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.4rem;">EXP. A — EEG WAVEFORM</div>
-          <div class="pills" id="eeg-pills">
-            <button class="pill active" data-wave="alpha">Alpha</button>
-            <button class="pill" data-wave="beta">Beta</button>
-            <button class="pill" data-wave="theta">Theta</button>
-            <button class="pill" data-wave="delta">Delta</button>
-          </div>
-          <canvas id="eeg-canvas" width="440" height="145"></canvas>
-          <div class="note-strip" id="eeg-info"><strong>Alpha (8–12 Hz):</strong> Calm wakefulness—like crocheting or listening to one song on repeat.</div>
-        </div>
-      </div>
-      <div class="activity-panel" id="panel-stroop" role="tabpanel" aria-labelledby="tab-stroop" hidden>
-        <div class="scrap tilt-r" style="margin-bottom: 2rem;">
-          <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.4rem;">EXP. B — STROOP TEST</div>
-          <div class="stroop-stage">
-            <div id="stroop-word">READY?</div>
-            <div class="stroop-btns" id="stroop-colors" style="display: none;"></div>
-            <button class="btn btn-ink" id="stroop-start">Start 5 Rounds</button>
-          </div>
-          <div class="note-strip" id="stroop-info">Tap the <strong>INK COLOR</strong>, not the word. Tests prefrontal cortex inhibition.</div>
-        </div>
       </div>
     </section>
 
@@ -611,6 +547,44 @@
       </div>
     </section>
 
+    <div id="activities">
+    <!-- 02. The Lab -->
+    <section id="lab">
+      <div class="sec-head">
+        <span class="sec-num">05 //</span>
+        <h2 class="sec-title">The Scrapbook Lab</h2>
+        <span class="sec-note">two small experiments</span>
+      </div>
+      <div class="activity-tabs" role="tablist" aria-label="Lab activities">
+        <button class="activity-tab" id="tab-eeg" role="tab" aria-selected="true" aria-controls="panel-eeg" data-activity-tab="panel-eeg">01 / EEG waveform</button>
+        <button class="activity-tab" id="tab-stroop" role="tab" aria-selected="false" aria-controls="panel-stroop" data-activity-tab="panel-stroop" tabindex="-1">02 / Stroop test</button>
+      </div>
+      <div class="activity-panel" id="panel-eeg" role="tabpanel" aria-labelledby="tab-eeg">
+        <div class="scrap tilt-l" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.4rem;">EXP. A — EEG WAVEFORM</div>
+          <div class="pills" id="eeg-pills">
+            <button class="pill active" data-wave="alpha">Alpha</button>
+            <button class="pill" data-wave="beta">Beta</button>
+            <button class="pill" data-wave="theta">Theta</button>
+            <button class="pill" data-wave="delta">Delta</button>
+          </div>
+          <canvas id="eeg-canvas" width="440" height="145"></canvas>
+          <div class="note-strip" id="eeg-info"><strong>Alpha (8–12 Hz):</strong> Calm wakefulness—like crocheting or listening to one song on repeat.</div>
+        </div>
+      </div>
+      <div class="activity-panel" id="panel-stroop" role="tabpanel" aria-labelledby="tab-stroop" hidden>
+        <div class="scrap tilt-r" style="margin-bottom: 2rem;">
+          <div class="mono" style="font-size: 0.72rem; color: var(--red); margin-bottom: 0.4rem;">EXP. B — STROOP TEST</div>
+          <div class="stroop-stage">
+            <div id="stroop-word">READY?</div>
+            <div class="stroop-btns" id="stroop-colors" style="display: none;"></div>
+            <button class="btn btn-ink" id="stroop-start">Start 5 Rounds</button>
+          </div>
+          <div class="note-strip" id="stroop-info">Tap the <strong>INK COLOR</strong>, not the word. Tests prefrontal cortex inhibition.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- 05. Games -->
     <section id="games">
       <div class="sec-head">
@@ -658,9 +632,38 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- 00. About / Mission / Vision -->
+    <section id="about" class="scrap tape-top tilt-r">
+      <div class="sec-head">
+        <span class="sec-num">06 //</span>
+        <h2 class="sec-title">About &amp; Mission</h2>
+        <span class="sec-note">what we're inking</span>
+      </div>
+      <div class="grid-2" style="gap: 1.4rem;">
+        <div>
+          <div class="mono" style="font-size: 0.72rem; color: var(--pen); margin-bottom: 0.35rem;">ABOUT // EST. 2026</div>
+          <p style="font-size: 0.94rem;">
+            <strong>Synapse &amp; Ink</strong> explores the intersections of neural structures and chemical reactions to show how they shape everything you feel, think, and do. We translate raw data, neurotransmitters, and receptor kinetics into human stories—bridging the gap between rigid lab science and your daily feed.
+          </p>
+        </div>
+        <div style="display: grid; gap: 0.9rem;">
+          <div style="border-left: 3px solid var(--red); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.7rem; color: var(--red); margin-bottom: 0.15rem;">MISSION</div>
+            <p style="font-size: 0.9rem; color: var(--muted);">To make neuroscience, pharmacology, and the molecular secrets of behavior approachable for anyone who wants more than surface-level science.</p>
+          </div>
+          <div style="border-left: 3px solid var(--pen); padding-left: 0.85rem;">
+            <div class="mono" style="font-size: 0.7rem; color: var(--pen); margin-bottom: 0.15rem;">VISION</div>
+            <p style="font-size: 0.9rem; color: var(--muted);">An inclusive community where we decode the chemistry of the mind together—and stop punishing brains for surviving their own chemistry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="support" style="margin: 3rem 0;">
       <div class="sec-head">
-        <span class="sec-num">06.</span>
+        <span class="sec-num">07.</span>
         <h2 class="sec-title">Support the Zine</h2>
         <span class="sec-note">good science, shared generously</span>
       </div>
